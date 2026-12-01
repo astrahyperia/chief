@@ -1,0 +1,64 @@
+#!/usr/bin/env bash
+# Start and follow headless jobs in the worker container over SSH.
+# Runs in the frontend container. The worker accepts only these four verbs.
+#
+#   chief-dispatch run <thread-id> "<instruction>"   start a job, print its id
+#   chief-dispatch status <job>                      running, or finished with an exit code
+#   chief-dispatch result <job>                      the job's final answer
+#   chief-dispatch list                              recent jobs
+set -eu
+
+REPO="${CHIEF_REPO:-/chief}"
+STATE="${CHIEF_STATE:-/state}"
+HOST="${WORKER_HOST:-chief-worker}"
+PORT="${WORKER_SSH_PORT:-2222}"
+KEY="$STATE/ssh/id_dispatch"
+KNOWN="$STATE/ssh/known_hosts_worker"
+
+if [ ! -r "$REPO/run/ssh/worker-user" ]; then
+  echo "chief-dispatch: the worker has not started yet (run/ssh/worker-user is missing)." >&2
+  echo "Is the worker enabled? Check PROJECT_DIR and WORKER_ENABLED in .env." >&2
+  exit 1
+fi
+USER_NAME="$(cat "$REPO/run/ssh/worker-user")"
+
+remote() {
+  local err rc=0
+  err="$(mktemp)"
+  ssh -i "$KEY" -p "$PORT" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=10 \
+    -o StrictHostKeyChecking=accept-new -o UserKnownHostsFile="$KNOWN" \
+    "$USER_NAME@$HOST" "$1" 2>"$err" || rc=$?
+  if [ "$rc" -ne 0 ]; then
+    cat "$err" >&2
+    if grep -q "REMOTE HOST IDENTIFICATION HAS CHANGED" "$err"; then
+      echo "chief-dispatch: the worker's host key changed (its state volume was recreated)." >&2
+      echo "If that is expected, remove $KNOWN and try again." >&2
+    fi
+  fi
+  rm -f "$err"
+  return "$rc"
+}
+
+verb="${1:-}"
+case "$verb" in
+  run)
+    thread="${2:-}"
+    instruction="${3:-}"
+    if [ -z "$thread" ] || [ -z "$instruction" ]; then
+      echo 'usage: chief-dispatch run <thread-id> "<instruction>"' >&2
+      exit 2
+    fi
+    remote "run $thread $(printf '%s' "$instruction" | base64 -w0)"
+    ;;
+  status | result)
+    [ -n "${2:-}" ] || { echo "usage: chief-dispatch $verb <job>" >&2; exit 2; }
+    remote "$verb $2"
+    ;;
+  list)
+    remote "list"
+    ;;
+  *)
+    sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'
+    exit 2
+    ;;
+esac

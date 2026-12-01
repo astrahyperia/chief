@@ -1,0 +1,15 @@
+# Local configuration: holds the dashboard password and machine paths
+.env
+
+# Runtime state: requests, status, dispatch jobs, generated web page, logs
+run/*
+!run/.gitkeep
+
+# Never commit credentials if someone copies them here by mistake
+*.pem
+id_*
+.credentials.json
+.claude.json
+
+__pycache__/
+*.pyc

@@ -1,0 +1,508 @@
+#!/usr/bin/env bash
+# Chief pilot: workstation commands. Run from WSL2, inside this folder.
+#
+#   ./chief setup              first-time configuration, build and start
+#   ./chief login <service>    log a container in to your Claude plan (once)
+#   ./chief attach <service>   open the container's Claude terminal (Ctrl-b d to leave)
+#   ./chief keys               show the public key to add to Gitea and GitHub
+#   ./chief status             container states and what each one reports
+#   ./chief test               automated day-one checks
+#   ./chief up | down          start or stop everything
+#   ./chief restart [service]  restart containers (default: all)
+#   ./chief rebuild [service]  rebuild images and recreate containers
+#   ./chief logs <service>     recent output
+#   ./chief sync               commit and push now
+#   ./chief shell <service>    a shell inside a container, as the Claude user
+#
+# <service> is frontend or worker.
+set -eu
+
+HERE="$(cd "$(dirname "$0")" && pwd)"
+cd "$HERE"
+
+say() { printf '%s\n' "$*"; }
+die() {
+  printf 'chief: %s\n' "$*" >&2
+  exit 1
+}
+
+env_get() {
+  # Read KEY=value from .env without executing anything in it.
+  local key="$1" line
+  [ -f .env ] || return 0
+  line="$(grep -E "^${key}=" .env | tail -n 1 || true)"
+  line="${line#*=}"
+  line="${line%\"}"
+  line="${line#\"}"
+  printf '%s' "$line"
+}
+
+need_docker() {
+  command -v docker >/dev/null 2>&1 ||
+    die "docker not found. Install Docker Desktop and turn on WSL integration for this distro."
+  docker info >/dev/null 2>&1 || die "Docker is not running. Start Docker Desktop and try again."
+  docker compose version >/dev/null 2>&1 || die "the 'docker compose' plugin is missing."
+}
+
+worker_enabled() { [ "$(env_get WORKER_ENABLED)" = "1" ]; }
+
+dc() {
+  if worker_enabled; then
+    docker compose --profile worker "$@"
+  else
+    docker compose "$@"
+  fi
+}
+
+services() {
+  echo frontend
+  if worker_enabled; then echo worker; fi
+}
+
+check_service() {
+  case "${1:-}" in
+    frontend) ;;
+    worker) worker_enabled || die "the worker is not enabled (WORKER_ENABLED in .env)." ;;
+    *) die "say which service: frontend or worker." ;;
+  esac
+}
+
+running() { [ "$(docker inspect -f '{{.State.Running}}' "chief-$1" 2>/dev/null)" = "true" ]; }
+
+cexec() {
+  # cexec <service> <command...>   run as the Claude user, no terminal
+  local svc="$1"
+  shift
+  docker exec "chief-$svc" /chief/containers/common/as-user.sh "$@"
+}
+
+cexec_tty() {
+  local svc="$1"
+  shift
+  docker exec -it "chief-$svc" /chief/containers/common/as-user.sh "$@"
+}
+
+make_run_dirs() {
+  mkdir -p run/requests/done run/status run/ssh run/dispatch run/www run/logs run/supervisor run/no-project
+  touch run/.gitkeep
+}
+
+fix_modes() {
+  chmod +x chief containers/common/* containers/frontend/entrypoint.sh containers/worker/*.sh \
+    containers/supervisor/supervisor.sh dashboard/*.py 2>/dev/null || true
+  chmod -x containers/common/lib.sh 2>/dev/null || true
+}
+
+ask() {
+  # ask <variable> <question> [default]
+  local __var="$1" question="$2" default="${3:-}" answer
+  if [ -n "$default" ]; then
+    read -r -p "$question [$default]: " answer || true
+    answer="${answer:-$default}"
+  else
+    read -r -p "$question: " answer || true
+  fi
+  printf -v "$__var" '%s' "$answer"
+}
+
+write_env() {
+  umask 077
+  cat >.env <<EOF
+# Written by ./chief setup. See .env.example for what each setting does.
+HOST_UID=$HOST_UID
+HOST_GID=$HOST_GID
+TZ=$TZ_VALUE
+CHIEF_GIT_NAME=$GIT_NAME
+CHIEF_GIT_EMAIL=$GIT_EMAIL
+GITEA_REMOTE=$GITEA_REMOTE
+GITHUB_REMOTE=$GITHUB_REMOTE
+SYNC_INTERVAL=300
+PERMISSION_MODE=auto
+FALLBACK_PERMISSION_MODE=acceptEdits
+RC_NAME_FRONTEND=chief
+RC_NAME_WORKER=chief-worker
+DASHBOARD_USER=chief
+DASHBOARD_PASSWORD=$DASH_PASSWORD
+DASHBOARD_PORT=8787
+DASHBOARD_BIND=0.0.0.0
+QUIET_HOUR=$QUIET_HOUR
+IDLE_MINUTES=30
+WORKER_ENABLED=$WORKER_ENABLED
+PROJECT_DIR=$PROJECT_DIR
+DEVCONTAINER_DOCKERFILE=$DEVCONTAINER_DOCKERFILE
+DEVCONTAINER_CONTEXT=$DEVCONTAINER_CONTEXT
+WORKER_BASE_IMAGE=chief-worker-base:latest
+WORKER_BASE_PREBUILT=0
+EOF
+  chmod 600 .env
+}
+
+configure() {
+  local tz_default
+  tz_default="$(cat /etc/timezone 2>/dev/null || true)"
+  tz_default="${tz_default:-America/New_York}"
+  HOST_UID="$(id -u)"
+  HOST_GID="$(id -g)"
+
+  say ""
+  say "A few questions. Press Enter to accept the value in brackets."
+  say ""
+  ask TZ_VALUE "Time zone" "$tz_default"
+  ask GIT_NAME "Name on Chief's git commits" "Chief"
+  ask GIT_EMAIL "Email on Chief's git commits" "chief@$(hostname)"
+  say ""
+  say "Git remotes, as SSH addresses. Create two EMPTY private repositories first."
+  say "Leave a line empty to skip that remote for now."
+  ask GITEA_REMOTE "Gitea remote (for example ssh://git@gitea.lan:2222/you/chief.git)"
+  ask GITHUB_REMOTE "GitHub remote (for example git@github.com:you/chief.git)"
+  say ""
+  say "Worker container for one coding project. Leave empty to run without it."
+  ask PROJECT_DIR "Absolute path to the project in WSL2"
+  WORKER_ENABLED=0
+  DEVCONTAINER_DOCKERFILE=.devcontainer/Dockerfile
+  DEVCONTAINER_CONTEXT=.devcontainer
+  if [ -n "$PROJECT_DIR" ]; then
+    [ -d "$PROJECT_DIR" ] || die "no such folder: $PROJECT_DIR"
+    case "$PROJECT_DIR" in
+      /mnt/*) say "Warning: $PROJECT_DIR is on the Windows side. Bind mounts from there are slow." ;;
+    esac
+    ask DEVCONTAINER_DOCKERFILE "Devcontainer Dockerfile, relative to the project" ".devcontainer/Dockerfile"
+    ask DEVCONTAINER_CONTEXT "Its build context, relative to the project" ".devcontainer"
+    [ -f "$PROJECT_DIR/$DEVCONTAINER_DOCKERFILE" ] || die "no Dockerfile at $PROJECT_DIR/$DEVCONTAINER_DOCKERFILE"
+    WORKER_ENABLED=1
+  fi
+  say ""
+  read -r -s -p "Dashboard password (empty: generate one): " DASH_PASSWORD || true
+  say ""
+  if [ -z "$DASH_PASSWORD" ]; then
+    DASH_PASSWORD="$(LC_ALL=C tr -dc 'A-Za-z0-9' </dev/urandom | head -c 20 || true)"
+    say "Generated dashboard password: $DASH_PASSWORD   (user: chief; also stored in .env)"
+  fi
+  case "$DASH_PASSWORD" in
+    *[\$\"\'\\\ ]*) die "use a password without spaces, quotes, backslashes or dollar signs." ;;
+  esac
+  ask QUIET_HOUR "Hour of the night to restart idle containers for updates (0-23)" "4"
+  case "$QUIET_HOUR" in
+    [0-9] | 1[0-9] | 2[0-3]) ;;
+    *) die "the hour must be a number from 0 to 23." ;;
+  esac
+  write_env
+  say "Wrote .env"
+}
+
+set_remotes() {
+  local name url
+  for name in gitea github; do
+    if [ "$name" = gitea ]; then url="$(env_get GITEA_REMOTE)"; else url="$(env_get GITHUB_REMOTE)"; fi
+    if [ -z "$url" ]; then continue; fi
+    if git remote get-url "$name" >/dev/null 2>&1; then
+      git remote set-url "$name" "$url"
+    else
+      git remote add "$name" "$url"
+    fi
+  done
+}
+
+init_repo() {
+  command -v git >/dev/null 2>&1 || die "git not found in WSL2. Install it (sudo apt install git) and run setup again."
+  if ! git rev-parse --git-dir >/dev/null 2>&1; then
+    git init -q -b main 2>/dev/null || {
+      git init -q
+      git symbolic-ref HEAD refs/heads/main
+    }
+    say "Created a git repository here (branch main)."
+  fi
+  set_remotes
+  if ! git rev-parse HEAD >/dev/null 2>&1; then
+    git add -A
+    git -c user.name="$(env_get CHIEF_GIT_NAME)" -c user.email="$(env_get CHIEF_GIT_EMAIL)" \
+      commit -q -m "chief: bootstrap package"
+    say "Made the first commit."
+  fi
+}
+
+cmd_build() {
+  need_docker
+  if worker_enabled; then
+    PROJECT_BUILD_DIR="$(env_get PROJECT_DIR)" containers/common/build-worker-base.sh
+  fi
+  dc build
+}
+
+cmd_up() {
+  need_docker
+  [ -f .env ] || die "no .env yet. Run ./chief setup first."
+  make_run_dirs
+  dc up -d
+  say ""
+  say "Started. Check with ./chief status"
+}
+
+next_steps() {
+  local svc
+  say ""
+  say "Next steps"
+  say "  1. Log each Claude container in to your plan (opens a link, you paste a code):"
+  for svc in $(services); do say "       ./chief login $svc"; done
+  say "  2. Answer the two one-time questions in each (trust the folder, enable Remote Control):"
+  for svc in $(services); do say "       ./chief attach $svc     then Ctrl-b d to leave"; done
+  say "  3. Add Chief's public key to both repositories as a deploy key WITH write access:"
+  say "       ./chief keys"
+  say "  4. Run the checks:   ./chief test"
+  say "  5. Open the Claude app on your phone, go to Code, and pick the session named 'chief'."
+  say ""
+  say "The dashboard is at http://<workstation address>:$(env_get DASHBOARD_PORT)  (user chief)."
+  say "Full instructions: README.md. Manual tests: docs/DAY-ONE-TESTS.md."
+}
+
+cmd_setup() {
+  if [ "$(id -u)" = "0" ]; then
+    die "run setup as your normal WSL2 user, not root. The containers use your user ID for file ownership."
+  fi
+  need_docker
+  case "$HERE" in
+    /mnt/*) say "Warning: this folder is on the Windows side ($HERE). Move it into your WSL2 home; bind mounts from /mnt are slow and mishandle permissions." ;;
+  esac
+  fix_modes
+  make_run_dirs
+  if [ -f .env ]; then
+    local keep
+    read -r -p "A .env already exists. Keep it? [Y/n]: " keep || true
+    case "${keep:-Y}" in
+      n | N) configure ;;
+      *) say "Keeping the existing .env" ;;
+    esac
+  else
+    configure
+  fi
+  init_repo
+  say ""
+  say "Building images. The first build downloads Claude Code and can take several minutes."
+  cmd_build
+  cmd_up
+  next_steps
+}
+
+cmd_login() {
+  check_service "${1:-}"
+  running "$1" || die "chief-$1 is not running. Start it with ./chief up"
+  say "A link will appear. Open it in any browser, sign in to your Claude plan,"
+  say "then paste the code it shows back here."
+  say ""
+  cexec_tty "$1" claude auth login
+  say ""
+  say "If it said 'Login successful', continue with:  ./chief attach $1"
+}
+
+cmd_attach() {
+  check_service "${1:-}"
+  running "$1" || die "chief-$1 is not running. Start it with ./chief up"
+  if ! cexec "$1" tmux has-session -t chief 2>/dev/null; then
+    die "the Claude terminal is not up yet (is the container logged in? ./chief status)."
+  fi
+  say "Attaching to chief-$1. Answer any question shown, then press Ctrl-b and d to leave."
+  say "Leaving this way keeps Claude running."
+  sleep 2
+  cexec_tty "$1" tmux attach -t chief
+}
+
+cmd_keys() {
+  if [ ! -f run/ssh/git.pub ]; then
+    die "no key yet. The frontend container creates it on first start: ./chief up"
+  fi
+  say "Add this public key to BOTH repositories as a deploy key with write access."
+  say "  Gitea:  repository > Settings > Deploy Keys > Add Deploy Key, tick 'Enable Write Access'"
+  say "  GitHub: repository > Settings > Deploy keys > Add deploy key, tick 'Allow write access'"
+  say ""
+  cat run/ssh/git.pub
+  say ""
+  say "Then run ./chief sync and check ./chief status for 'sync: ... ok'."
+}
+
+cmd_status() {
+  need_docker
+  dc ps --format 'table {{.Name}}\t{{.Status}}' 2>/dev/null || dc ps
+  say ""
+  local f found=0
+  for f in run/status/*.txt; do
+    [ -e "$f" ] || continue
+    found=1
+    printf '%-18s %s\n' "$(basename "$f" .txt)" "$(tail -n 1 "$f")"
+  done
+  [ "$found" = 1 ] || say "No status reported yet."
+}
+
+cmd_logs() {
+  check_service "${1:-}"
+  say "--- container output ---"
+  docker logs --tail 40 "chief-$1" 2>&1 || true
+  say "--- Claude terminal log (run/logs/claude-$1.log) ---"
+  tail -n 60 "run/logs/claude-$1.log" 2>/dev/null || say "(nothing yet)"
+}
+
+cmd_restart() {
+  need_docker
+  if [ -n "${1:-}" ]; then
+    check_service "$1"
+    docker restart "chief-$1"
+  else
+    dc restart
+  fi
+}
+
+cmd_rebuild() {
+  cmd_build
+  if [ -n "${1:-}" ]; then
+    check_service "$1"
+    dc up -d --no-deps --force-recreate "$1"
+  else
+    dc up -d --force-recreate
+  fi
+}
+
+# ---- automated day-one checks ------------------------------------------------
+
+PASSES=0
+FAILS=0
+pass() {
+  PASSES=$((PASSES + 1))
+  say "  PASS  $*"
+}
+fail() {
+  FAILS=$((FAILS + 1))
+  say "  FAIL  $*"
+}
+skip() { say "  SKIP  $*"; }
+
+cmd_test() {
+  need_docker
+  local svc out code port password
+  say "Chief day-one checks"
+  say ""
+  for svc in $(services) supervisor; do
+    if running "$svc"; then pass "chief-$svc is running"; else fail "chief-$svc is not running (./chief up)"; fi
+  done
+
+  for svc in $(services); do
+    running "$svc" || continue
+    if out="$(cexec "$svc" claude --version 2>&1)"; then
+      pass "$svc: Claude Code installed ($out)"
+    else
+      fail "$svc: 'claude --version' failed"
+    fi
+
+    if cexec "$svc" claude auth status >/dev/null 2>&1; then
+      pass "$svc: logged in"
+    else
+      fail "$svc: not logged in (./chief login $svc)"
+      continue
+    fi
+
+    if out="$(cexec "$svc" jq -r '.permissions.defaultMode' /state/claude/settings.json 2>/dev/null)"; then
+      pass "$svc: tracked settings applied (permission mode: $out)"
+    else
+      fail "$svc: settings file missing in the state volume"
+    fi
+
+    if cexec "$svc" tmux has-session -t chief 2>/dev/null; then
+      out="$(cexec "$svc" tmux capture-pane -p -t chief 2>/dev/null || true)"
+      if printf '%s' "$out" | grep -Eq 'Enable Remote Control\?|Trust .*\?'; then
+        fail "$svc: a first-run question is waiting (./chief attach $svc)"
+      elif printf '%s' "$out" | grep -q 'https://claude.ai/code'; then
+        pass "$svc: Remote Control server is up and shows a session link"
+      else
+        skip "$svc: Remote Control terminal is up, but no session link seen yet; look with ./chief attach $svc"
+      fi
+    else
+      fail "$svc: the Remote Control terminal is not running (./chief logs $svc)"
+    fi
+  done
+
+  if running frontend; then
+    if [ -n "$(git remote 2>/dev/null)" ]; then
+      cexec frontend /chief/containers/common/git-sync.sh once >/dev/null 2>&1 || true
+      out="$(tail -n 1 run/status/sync.txt 2>/dev/null || true)"
+      case "$out" in
+        *" ok;"*) pass "git: committed and pushed ($out)" ;;
+        *) fail "git: ${out:-no status}. Is the deploy key added with write access? (./chief keys)" ;;
+      esac
+    else
+      skip "git: no remotes configured"
+    fi
+
+    port="$(env_get DASHBOARD_PORT)"
+    port="${port:-8787}"
+    password="$(env_get DASHBOARD_PASSWORD)"
+    if command -v curl >/dev/null 2>&1; then
+      code="$(curl -s -o /dev/null -w '%{http_code}' "http://localhost:$port/" || true)"
+      if [ "$code" = "401" ]; then pass "dashboard: asks for a password"; else fail "dashboard: expected 401 without a password, got '$code'"; fi
+      code="$(curl -s -o /dev/null -w '%{http_code}' -u "chief:$password" "http://localhost:$port/" || true)"
+      if [ "$code" = "200" ]; then pass "dashboard: opens with the password"; else fail "dashboard: expected 200 with the password, got '$code'"; fi
+    else
+      skip "dashboard: curl not installed in WSL2"
+    fi
+
+    if out="$(cexec frontend chief-request status 2>&1)"; then
+      local result="" tries=0 name
+      name="$(printf '%s' "$out" | grep -Eo '[0-9]{8}-[0-9]{6}-[0-9]+' | head -n 1)"
+      while [ "$tries" -lt 20 ] && [ -z "$result" ]; do
+        sleep 2
+        tries=$((tries + 1))
+        [ -f "run/requests/done/$name.result" ] && result=yes
+      done
+      if [ -n "$result" ]; then pass "supervisor: answered a status request"; else fail "supervisor: no answer within 40 seconds (docker logs chief-supervisor)"; fi
+    else
+      fail "supervisor: could not write a request"
+    fi
+
+    if worker_enabled && running worker; then
+      if cexec frontend chief-dispatch list >/dev/null 2>&1; then
+        pass "dispatch: the frontend reaches the worker over SSH"
+      else
+        fail "dispatch: SSH from frontend to worker failed (wait a minute after first start, then retry)"
+      fi
+    fi
+  fi
+
+  say ""
+  say "$PASSES passed, $FAILS failed."
+  say "These checks cannot test your phone. Continue with docs/DAY-ONE-TESTS.md."
+  [ "$FAILS" -eq 0 ]
+}
+
+# ---- command line --------------------------------------------------------------
+
+cmd="${1:-help}"
+[ "$#" -gt 0 ] && shift
+case "$cmd" in
+  setup) cmd_setup ;;
+  build) cmd_build ;;
+  up) cmd_up ;;
+  down)
+    need_docker
+    dc down
+    ;;
+  restart) cmd_restart "${1:-}" ;;
+  rebuild) cmd_rebuild "${1:-}" ;;
+  status | ps) cmd_status ;;
+  logs) cmd_logs "${1:-}" ;;
+  login) cmd_login "${1:-}" ;;
+  attach) cmd_attach "${1:-}" ;;
+  keys) cmd_keys ;;
+  remotes)
+    set_remotes
+    git remote -v
+    ;;
+  sync)
+    make_run_dirs
+    touch run/sync-now
+    say "Requested. The frontend commits and pushes within a few seconds; see ./chief status"
+    ;;
+  shell)
+    check_service "${1:-}"
+    cexec_tty "$1" bash
+    ;;
+  test) cmd_test ;;
+  help | -h | --help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//' ;;
+  *) die "unknown command '$cmd'. Try ./chief help" ;;
+esac

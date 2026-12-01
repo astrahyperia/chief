@@ -1,0 +1,98 @@
+# Chief pilot: frontend, one worker, and a supervisor.
+#
+# Start it with ./chief up, not with docker compose directly: the worker is
+# behind a profile, and its base image is built from your project first.
+#
+# CHIEF_DIR and PROJECT_DIR are left unset on the workstation. The supervisor
+# sets them to the paths the Docker engine uses when it rebuilds a container.
+name: chief
+
+x-claude-env: &claude-env
+  TZ: ${TZ:-America/New_York}
+  PERMISSION_MODE: ${PERMISSION_MODE:-auto}
+  FALLBACK_PERMISSION_MODE: ${FALLBACK_PERMISSION_MODE:-acceptEdits}
+  RC_CAPACITY: ${RC_CAPACITY:-8}
+  WORKER_SSH_PORT: "2222"
+
+services:
+  frontend:
+    build:
+      context: .
+      dockerfile: containers/frontend/Dockerfile
+      args:
+        HOST_UID: ${HOST_UID:-1000}
+        HOST_GID: ${HOST_GID:-1000}
+    image: chief-frontend:latest
+    container_name: chief-frontend
+    hostname: chief-frontend
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 20s
+    environment:
+      <<: *claude-env
+      CHIEF_ROLE: frontend
+      RC_NAME: ${RC_NAME_FRONTEND:-chief}
+      SYNC_INTERVAL: ${SYNC_INTERVAL:-300}
+      CHIEF_GIT_NAME: ${CHIEF_GIT_NAME:-Chief}
+      CHIEF_GIT_EMAIL: ${CHIEF_GIT_EMAIL:-chief@localhost}
+      WORKER_HOST: chief-worker
+      DASHBOARD_USER: ${DASHBOARD_USER:-chief}
+      DASHBOARD_PASSWORD: ${DASHBOARD_PASSWORD:-}
+      DASHBOARD_PORT: "8787"
+    volumes:
+      - ${CHIEF_DIR:-.}:/chief
+      - frontend-state:/state
+    ports:
+      - "${DASHBOARD_BIND:-0.0.0.0}:${DASHBOARD_PORT:-8787}:8787"
+
+  worker:
+    profiles: ["worker"]
+    build:
+      context: .
+      dockerfile: containers/worker/Dockerfile
+      args:
+        BASE_IMAGE: ${WORKER_BASE_IMAGE:-chief-worker-base:latest}
+        WORKER_UID: ${HOST_UID:-1000}
+    image: chief-worker:latest
+    container_name: chief-worker
+    hostname: chief-worker
+    restart: unless-stopped
+    init: true
+    stop_grace_period: 20s
+    environment:
+      <<: *claude-env
+      CHIEF_ROLE: worker
+      RC_NAME: ${RC_NAME_WORKER:-chief-worker}
+      WORKER_WORKDIR: /workspace
+    volumes:
+      - ${PROJECT_DIR:-./run/no-project}:/workspace
+      - ${CHIEF_DIR:-.}:/chief
+      - worker-state:/state
+
+  supervisor:
+    build:
+      context: .
+      dockerfile: containers/supervisor/Dockerfile
+    image: chief-supervisor:latest
+    container_name: chief-supervisor
+    hostname: chief-supervisor
+    restart: unless-stopped
+    init: true
+    environment:
+      TZ: ${TZ:-America/New_York}
+      QUIET_HOUR: ${QUIET_HOUR:-4}
+      IDLE_MINUTES: ${IDLE_MINUTES:-30}
+      WORKER_ENABLED_HINT: ${WORKER_ENABLED:-0}
+      COMPOSE_PROJECT_NAME: chief
+      HOST_UID: ${HOST_UID:-1000}
+      HOST_GID: ${HOST_GID:-1000}
+    volumes:
+      # The Docker socket gives this container control of the Docker engine.
+      # It runs no model. Agent containers never get this mount.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ${CHIEF_DIR:-.}:/chief
+      - ${PROJECT_DIR:-./run/no-project}:/project:ro
+
+volumes:
+  frontend-state:
+  worker-state:

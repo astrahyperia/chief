@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Ask the supervisor container to act. Agents use this; they never touch Docker.
+#
+#   chief-request restart frontend     restart the Claude process container
+#   chief-request rebuild worker       rebuild the image and recreate the container
+#   chief-request status               write container states to run/requests/done
+#
+# The supervisor accepts only these verbs and these two services.
+set -eu
+
+REPO="${CHIEF_REPO:-/chief}"
+verb="${1:-}"
+service="${2:-}"
+
+case "$verb" in
+  restart | rebuild)
+    case "$service" in
+      frontend | worker) ;;
+      *)
+        echo "usage: chief-request $verb <frontend|worker>" >&2
+        exit 2
+        ;;
+    esac
+    ;;
+  status) service="all" ;;
+  *)
+    echo "usage: chief-request <restart|rebuild|status> [frontend|worker]" >&2
+    exit 2
+    ;;
+esac
+
+dir="$REPO/run/requests"
+mkdir -p "$dir"
+name="$(date +%Y%m%d-%H%M%S)-$$"
+tmp="$dir/.$name.tmp"
+printf '%s %s %s\n' "$verb" "$service" "${CHIEF_ROLE:-unknown}" >"$tmp"
+mv "$tmp" "$dir/$name.req"
+echo "requested: $verb $service (result will appear in run/requests/done/$name.result)"
