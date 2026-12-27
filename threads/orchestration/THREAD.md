@@ -3,11 +3,11 @@ id: orchestration
 title: One reusable agent orchestration method across projects
 kind: investigation        # idea | investigation | project | task
 privacy: cloud-ok          # cloud-ok only in this repository
-status: active             # active | waiting-on-owner | waiting-on-agent | parked | done
+status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-27
-next_step: Fill the options doc from the four research passes (native Claude Code features, frameworks, long-horizon practice, tracking and portability), then discuss it with the owner
-waiting_on_owner:
+next_step: Walk the owner through the eight decisions at the end of the options doc, starting with layer 1 (thin personal plugin or adopt), and record each answer under Decisions
+waiting_on_owner: Read the options doc and decide the eight items in its "Decisions for the owner" section; the first is whether layer 1 is a thin personal plugin
 ---
 
 ## Goal
@@ -28,8 +28,8 @@ recommendation with options, not a build.
 
 ## Where things are
 
-- Created 2026-12-27 by Chief at the owner's request. Interview done the same
-  day; research in progress.
+- Created 2026-12-27 by Chief at the owner's request. Interview and research
+  done the same day; the options doc is complete and awaits discussion.
 - Options doc: https://claude.ai/artifact/WUyyzSQzYuKFEq3tHC4mHE
 - The owner's current pattern, repeated with variations per project:
   - a top-level orchestrator agent for one workstream inside a larger project;
@@ -41,6 +41,21 @@ recommendation with options, not a build.
 - Related: `work-tracking` (overlaps on task state, claiming and
   dependencies; decide the boundary early), `chief-design` (plain files the
   owner owns; no per-token API spend).
+
+## Research result in brief (2026-12-27, detail in the options doc)
+
+- Recommended: make a thin layer, in three layers decided separately.
+  Layer 1 a private Claude Code plugin with the owner's plan format; layer 2
+  a scripted outer loop that starts a fresh session per stage and acts as
+  watchdog; layer 3 a roadmap and decision briefs as markdown in git.
+- Evidence supports four method changes: acceptance checks up front with
+  tasks detailed per stage, a flat orchestrator, coarser chunks per
+  executor, review at stage end instead of every task (this one contested).
+- Closest things to adopt whole: Superpowers (software only), Archon (a
+  local engine), Backlog.md 2.x (tracker with a question inbox).
+- Risk: docs say `--bare`, which ignores the subscription login, will become
+  the default for `claude -p`.
+- The research was done by four subagents; Chief did not open the sources.
 
 ## Requirements from the interview
 
@@ -79,9 +94,7 @@ Interview of 2026-12-27, five rounds. Full table is in the options doc.
 
 ## Open questions
 
-- Is the pre-drafted plan folder still the right shape, or do current
-  harness features (native subagents, workflows, agent teams, task lists)
-  cover most of it?
-- Where should the one method live so every project picks it up: a plugin,
-  user-level skills and agents, or a shared repository?
-- Does the answer here also settle `work-tracking`, or do they stay separate?
+- The eight decisions listed in the options doc, none answered yet.
+- Should the outer loop and watchdog live inside Chief or stand alone?
+  Chief's day-one tests have not run.
+- Does the layer 3 choice also settle `work-tracking`?
