@@ -3,10 +3,10 @@ id: project-links
 title: Connect Chief to software projects already running in containers
 kind: investigation        # idea | investigation | project | task
 privacy: cloud-ok          # cloud-ok only in this repository
-status: waiting-on-agent   # active | waiting-on-owner | waiting-on-agent | parked | done
+status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Read the worker's option comparison (dispatched 2026-12-28, result under run/dispatch/), bring its recommendation to the owner, and pick one project for the trial
+next_step: Renew the frontend and worker logins (both end 2026-12-30), then run day-one test 4 (Chief messages the worker and gets a reply) and record the result here; it decides whether option 1 in OPTIONS.md is viable
 waiting_on_owner: Name the one project and container to trial the connection on first
 ---
 
@@ -33,7 +33,10 @@ Draft by Chief from one sentence of the owner's; correct it.
   and `../../docker-compose.yml`.
 - Pilot design and its open tests: `../chief-design/THREAD.md`.
 
-## Options to compare (not yet investigated)
+## Options compared
+
+Full comparison in `OPTIONS.md` (2026-12-28). It recommends option 1, provided
+messages pass between containers. The owner has not decided yet.
 
 1. **Session in each project container.** Install Claude Code there, run a
    named Remote Control session, Chief messages it by name. Needs no new
@@ -72,11 +75,8 @@ Draft by Chief from one sentence of the owner's; correct it.
 ## Open questions
 
 - Which project is the first trial, and which other host is involved?
-- Chief's reading, not a decision: other hosts and no new ports point to
-  option 1, and replacing the worker rules out option 3. The comparison
-  should test this rather than assume it.
-- With the worker gone, what runs `chief-dispatch` jobs and how do other-host
-  containers read and write thread files?
+- Does the owner accept option 1, with thread updates carried in messages and
+  written by Chief, and about one browser login per container each month?
 - Option 1 rests on cross-container messaging, a day-one test in
   `chief-design` whose result is not recorded. Has it been seen to work?
 - Is the trial project for `orch-plugin` one of these projects?

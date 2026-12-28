@@ -3,3 +3,5 @@
 One line per working session, newest last.
 - 2026-12-28 · Chief (frontend) · thread created from the owner's request to connect Chief to projects already running in containers; goal drafted, four options listed, nothing investigated or dispatched
 - 2026-12-28 · Chief (frontend) · owner answered scope questions (all container kinds, other hosts, Claude already inside, brief and dispatch, replace the worker); decisions recorded; dispatched job 20261228-113407-19926 to the worker to write OPTIONS.md comparing the four connection options
+- 2026-12-28 · worker (dispatch job 20261228-113407-19926) · wrote OPTIONS.md comparing the four options against current Claude Code docs; recommends option 1 (named Remote Control session per container) if day-one test 4 passes; found both logins end 2026-12-30; no containers, settings or mounts changed
+- 2026-12-28 11:38 · worker session d7c5ef89-0243-4277-a5f7-209fda0e8721 ended (other)
