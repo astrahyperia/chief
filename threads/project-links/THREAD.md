@@ -3,11 +3,11 @@ id: project-links
 title: Connect Chief to software projects already running in containers
 kind: investigation        # idea | investigation | project | task
 privacy: cloud-ok          # cloud-ok only in this repository
-status: waiting-on-agent   # active | waiting-on-owner | waiting-on-agent | parked | done
+status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Record the replies to the brief request sent 2026-12-28 to both sessions named Engage (hostname, prior turns, project status); a reply is a pass for the brief half of trial step 2, then send one small job that needs Engage's toolchain
-waiting_on_owner: Renew the frontend and worker logins before they end on 2026-12-30
+next_step: Write the two rules option 1 still lacks into OPTIONS.md, as a short proposal for the owner: how each project session gets one unambiguous name, and how a Chief-sent job shares a working tree with a running orchestration
+waiting_on_owner: Choose the session naming rule and the shared working tree rule (asked 2026-12-28); renew the frontend and worker logins before 2026-12-30
 ---
 
 ## Goal
@@ -79,8 +79,30 @@ messages pass between containers. The owner has not decided yet.
 - 2026-12-28 First trial project is Engage.
 - 2026-12-28 The Engage container already runs `claude remote-control --name Engage`
   at startup; Chief uses that session, no dedicated `proj-engage`.
+- 2026-12-28 Brief half of the Engage trial passed: one session named Engage
+  (hostname `Engage`, `/workspaces/engage`, no earlier turns) reported branch
+  `p1-g2-clock-replay`, last commit 44249d9, clean tree, task t8 in review.
+- 2026-12-28 Job half of the Engage trial passed: the session reported its
+  toolchain (rustc and cargo 1.100.0, node v26.15.1, Playwright 1.66.1) and ran
+  `cargo fmt --all --check`, exit 0, tree left clean. Trial step 2 is complete.
+  Only a format check ran, to stay clear of a gate run in the same tree; a
+  job that builds or edits has not been tried.
+- 2026-12-28 Restart test (trial step 3) skipped for now by the owner; still open.
+- 2026-12-28 The two sessions named Engage are on different machines: one in
+  the Linux container (hostname `Engage`, `/workspaces/engage`), one on the
+  Windows host CT-1409 (`C:\work\git\engage`). Same branch and commit. A bare
+  name does not say which machine answers.
 
 ## Open questions
+
+- Two agents in one working tree: a Chief-sent job and a running
+  orchestration share the checkout and cargo's locks. Needs a rule (a
+  separate worktree, or wait for idle) before Chief dispatches real work.
+
+- Engage's `CLAUDE.md` still says "Design stage... no code yet"; the session
+  flagged it as out of date. For the owner or an Engage session to fix, not Chief.
+- Which list ref ([6dc3c3] or [bd8b65]) is the container and which is Windows
+  is not known; replies come back under a different id than the list shows.
 
 - Session names are not unique: two live sessions are both listed as
   `chief-worker`, and both answered. Chief needs one unambiguous name per

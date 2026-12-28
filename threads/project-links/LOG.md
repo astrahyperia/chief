@@ -8,3 +8,6 @@ One line per working session, newest last.
 - 2026-12-28 · Chief (frontend) · read OPTIONS.md; started day-one test 4: both chief-worker sessions appear in Chief's session list (two rows with that name), test message sent to each, reply not yet seen
 - 2026-12-28 · Chief (frontend) · day-one test 4 passed (both chief-worker sessions replied with /workspace and hostname chief-worker); owner chose Engage as the trial project; waiting for a proj-engage session to message
 - 2026-12-28 · Chief (frontend) · owner said to use the standing Engage session; read-only brief request sent to both sessions listed as Engage, replies not yet seen
+- 2026-12-28 · Chief (frontend) · Engage brief reply received and recorded (pass); sent a small read-only toolchain job to the same session, told to stay clear of the running p1-g2 work
+- 2026-12-28 · Chief (frontend) · Engage job reply received and recorded (toolchain versions, cargo fmt check exit 0); trial step 2 complete; step 3 waits on the owner restarting the Engage container
+- 2026-12-28 · Chief (frontend) · second Engage session replied: it is a Windows host session (CT-1409), not the container, which explains the duplicate name; owner skipped the restart test; next is the naming rule and shared working tree rule
