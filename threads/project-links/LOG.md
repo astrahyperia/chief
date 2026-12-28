@@ -21,3 +21,4 @@ One line per working session, newest last.
 - 2026-12-28 · Chief (frontend) · Scale brief reply received and recorded (pass); sent Scale a strictly read-only toolchain probe with no device contact; Isolinear has not replied yet
 - 2026-12-28 · Chief (frontend) · Isolinear brief reply received and recorded (pass); sent Isolinear a strictly read-only toolchain probe; Scale's probe reply not yet seen
 - 2026-12-28 · Chief (frontend) · Scale probe reply recorded (ruff and pytest collection, all exit 0); per-project details moved to PROJECTS.md and the state file compacted to a page, no decision dropped; Isolinear probe reply still owed
+- 2026-12-28 · Chief (frontend) · Isolinear probe reply recorded (typecheck exit 0, tree unchanged); three projects on this host have passed brief and probe; next is the other-host trial, waiting on the owner to name it

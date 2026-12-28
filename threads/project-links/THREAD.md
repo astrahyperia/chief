@@ -3,10 +3,10 @@ id: project-links
 title: Connect Chief to software projects already running in containers
 kind: investigation        # idea | investigation | project | task
 privacy: cloud-ok          # cloud-ok only in this repository
-status: waiting-on-agent   # active | waiting-on-owner | waiting-on-agent | parked | done
+status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Record Isolinear's reply to the read-only toolchain probe in PROJECTS.md; after that, run the same two-part trial on a project container on another host
+next_step: Run the same two-part trial (read-only brief, then a read-only toolchain probe) on a project container on another host, once the owner names it and its standing session is listed
 waiting_on_owner: Renew the frontend and worker logins before 2026-12-30; name a project on another host for the trial that must pass before the worker is retired
 ---
 
@@ -69,8 +69,8 @@ Fallback on this host: SSH from Chief (option 2).
 - 2026-12-28 Busy projects: when another session is already working in a
   project, Chief asks the owner each time how to proceed. No standing rule.
   Chief treats a strictly read-only probe as part of a brief.
-- 2026-12-28 Engage, Scale and Isolinear answered the read-only brief; Engage
-  and Scale also answered a read-only toolchain probe. Details in `PROJECTS.md`.
+- 2026-12-28 Engage, Scale and Isolinear each answered the read-only brief and
+  a read-only toolchain probe. Details in `PROJECTS.md`.
 - 2026-12-28 Restart test (trial step 3) skipped for now by the owner; still open.
 - 2026-12-28 Findings: a project without a live session under its name is
   invisible to Chief; each daemon start leaves a new row under the same name

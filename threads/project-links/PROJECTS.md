@@ -35,5 +35,9 @@ from the date shown, not live status; ask the session for current state.
   docs folders) and a deploy worktree at `/workspace/.deploy`.
 - No single next step; `docs/ROADMAP.md` puts render review first; two design
   rounds wait on the owner.
-- Toolchain probe: sent, reply not yet recorded.
+- Toolchain: Node v24.18.0, npm 11.16.0, TypeScript 6.0.3, Vite 8.1.5,
+  React 19.2.8, ESLint 10.7.0, Playwright 1.61.1.
+- Probe: `npm run typecheck` (`tsc --noEmit`), exit 0 in 43 s, tree unchanged.
+  Lint, unit, gateway and e2e tests and the build were not run. Its roadmap
+  records a known `npm test` failure on main and intermittent e2e failures.
 - Notes: plain `git` fails with "dubious ownership".
