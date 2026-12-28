@@ -15,3 +15,5 @@ One line per working session, newest last.
 - 2026-12-28 · Chief (frontend) · trimmed the options list to a pointer at OPTIONS.md; added the provisional section "Handing work to a project session" to docs/OPERATIONS.md
 - 2026-12-28 · Chief (frontend) · owner asked to connect Isolinear; all three sessions listed under that name are offline, so nothing was sent; waiting for the owner to start its standing session
 - 2026-12-28 · Chief (frontend) · owner said Isolinear is on the same workstation and is being started; rechecked after 90 seconds, still offline, nothing sent
+- 2026-12-28 · Chief (frontend) · rechecked at the owner's request: the three sessions named Isolinear are still offline and no new one is listed; nothing sent
+- 2026-12-28 · Chief (frontend) · owner set Isolinear aside and asked for the scale project; no session named scale is listed and the six scale-related sessions are offline; nothing sent

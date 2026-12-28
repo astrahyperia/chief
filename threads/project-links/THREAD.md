@@ -6,8 +6,8 @@ privacy: cloud-ok          # cloud-ok only in this repository
 status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Once a session named Isolinear is listed as idle, send it the read-only brief request, then a small toolchain job, and record both replies here (same two-part trial as Engage)
-waiting_on_owner: Tell Chief when the Isolinear container's standing session is up (all three sessions named Isolinear were still offline at the last check); renew the frontend and worker logins before 2026-12-30
+next_step: Once a standing session for a second project (scale or Isolinear) is listed as idle under the project's name, send it the read-only brief request, then a small toolchain job, and record both replies here
+waiting_on_owner: Start a standing session named for the project in the scale container (`claude remote-control --name Scale`, as Engage does) and tell Chief; renew the frontend and worker logins before 2026-12-30
 ---
 
 ## Goal
@@ -87,6 +87,12 @@ Fallback on this host: SSH from Chief (option 2).
   wait, or brief only). No standing rule.
 - 2026-12-28 Second project to connect is Isolinear. It runs on the same
   workstation, so the other-host trial stays open.
+- 2026-12-28 Isolinear set aside by the owner: its three sessions stayed
+  offline. Next project to try is "scale".
+- 2026-12-28 Finding: Chief can only find a project by a live session that
+  carries the project's name. No session is named "scale"; six offline
+  sessions have scale-related topic titles, which do not identify a project
+  or a container. A project without a named standing session is invisible.
 
 ## Open questions
 
