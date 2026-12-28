@@ -6,3 +6,5 @@ One line per working session, newest last.
 - 2026-12-28 · worker (dispatch job 20261228-113407-19926) · wrote OPTIONS.md comparing the four options against current Claude Code docs; recommends option 1 (named Remote Control session per container) if day-one test 4 passes; found both logins end 2026-12-30; no containers, settings or mounts changed
 - 2026-12-28 11:38 · worker session d7c5ef89-0243-4277-a5f7-209fda0e8721 ended (other)
 - 2026-12-28 · Chief (frontend) · read OPTIONS.md; started day-one test 4: both chief-worker sessions appear in Chief's session list (two rows with that name), test message sent to each, reply not yet seen
+- 2026-12-28 · Chief (frontend) · day-one test 4 passed (both chief-worker sessions replied with /workspace and hostname chief-worker); owner chose Engage as the trial project; waiting for a proj-engage session to message
+- 2026-12-28 · Chief (frontend) · owner said to use the standing Engage session; read-only brief request sent to both sessions listed as Engage, replies not yet seen

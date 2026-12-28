@@ -3,11 +3,11 @@ id: project-links
 title: Connect Chief to software projects already running in containers
 kind: investigation        # idea | investigation | project | task
 privacy: cloud-ok          # cloud-ok only in this repository
-status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
+status: waiting-on-agent   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Record the outcome of day-one test 4 (test message sent 2026-12-28 11:45 to both listed chief-worker sessions; a reply in Chief's session is a pass, none is a fail) here and in chief-design, then run trial step 1 in OPTIONS.md on the named project
-waiting_on_owner: Name the one project and container to trial on first; renew the frontend and worker logins before they end on 2026-12-30
+next_step: Record the replies to the brief request sent 2026-12-28 to both sessions named Engage (hostname, prior turns, project status); a reply is a pass for the brief half of trial step 2, then send one small job that needs Engage's toolchain
+waiting_on_owner: Renew the frontend and worker logins before they end on 2026-12-30
 ---
 
 ## Goal
@@ -74,11 +74,19 @@ messages pass between containers. The owner has not decided yet.
   setup of 2026-11-30 in `chief-design` once a connection works; the worker
   stays until then.
 
+- 2026-12-28 Day-one test 4 passed: Chief listed `chief-worker` and got a
+  reply from it across containers. Option 1 is viable and is the working choice.
+- 2026-12-28 First trial project is Engage.
+- 2026-12-28 The Engage container already runs `claude remote-control --name Engage`
+  at startup; Chief uses that session, no dedicated `proj-engage`.
+
 ## Open questions
+
+- Session names are not unique: two live sessions are both listed as
+  `chief-worker`, and both answered. Chief needs one unambiguous name per
+  project; why the worker has two is not yet known.
 
 - Which project is the first trial, and which other host is involved?
 - Does the owner accept option 1, with thread updates carried in messages and
   written by Chief, and about one browser login per container each month?
-- Option 1 rests on cross-container messaging, a day-one test in
-  `chief-design` whose result is not recorded. Has it been seen to work?
 - Is the trial project for `orch-plugin` one of these projects?

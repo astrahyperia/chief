@@ -1,6 +1,6 @@
 # Threads
 
-Generated 2026-12-28 11:39 EST. Do not edit; this file is overwritten.
+Generated 2026-12-28 12:16 EST. Do not edit; this file is overwritten.
 
 ## Waiting on you
 
@@ -8,7 +8,7 @@ Generated 2026-12-28 11:39 EST. Do not edit; this file is overwritten.
 | --- | --- | --- | --- | --- |
 | [Build and trial the layer 1 orchestration plugin](orch-plugin/THREAD.md) | Draft a one-page spec of the plan format and state files (acceptance file, progress log, decisions log, chunk brief, verdict words, final report) and the repository layout, for the owner to review before anything is built | Confirm this build should start, name the software project and workstream for the trial, and point to one existing per-project variant to port from | 2 | today |
 | [One reusable agent orchestration method across projects](orchestration/THREAD.md) | Take decisions 4 to 8 in the options doc (layers 2 and 3, unanswered briefs, second-model reviewer) with the owner, now or once the layer 1 trial in `orch-plugin` has reported | Say whether to decide layers 2 and 3 now or after the layer 1 trial has run | 2 | today |
-| [Connect Chief to software projects already running in containers](project-links/THREAD.md) | Record the outcome of day-one test 4 (test message sent 2026-12-28 11:45 to both listed chief-worker sessions; a reply in Chief's session is a pass, none is a fail) here and in chief-design, then run trial step 1 in OPTIONS.md on the named project | Name the one project and container to trial on first; renew the frontend and worker logins before they end on 2026-12-30 | 2 | today |
+| [Connect Chief to software projects already running in containers](project-links/THREAD.md) | Once a session named proj-engage is listed, Chief sends it one brief request (where the project stands) and one small job that needs Engage's own toolchain, and writes both replies into this thread (trial step 2 in OPTIONS.md) | In the Engage container, start `claude remote-control --name proj-engage` in the project folder inside tmux, or say which existing Engage session Chief should use; renew the frontend and worker logins before 2026-12-30 | 2 | today |
 
 ## Active
 

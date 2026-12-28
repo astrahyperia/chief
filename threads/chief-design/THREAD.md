@@ -39,12 +39,13 @@ All parked until the thread contract works in a two-week pilot.
 - 2026-11-30 Make-or-buy on OpenClaw is parked.
 - 2026-12-28 Existing project containers are to replace the Chief-built worker once a
   connection works; the how is worked out in the `project-links` thread.
+- 2026-12-28 Day-one test 4 passed: cross-session messages pass between the frontend
+  and worker containers. Two sessions are listed as `chief-worker`; both replied.
 
 ## Open questions
 
 - Does Remote Control work from a Docker Desktop container, and do `CLAUDE.md`
   imports and hooks load in its sessions?
-- Do cross-session messages pass between the frontend and worker containers?
 - How long does the plan login last unattended?
 - How do local-only threads get a frontend?
 
