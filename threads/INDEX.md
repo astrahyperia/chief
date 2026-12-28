@@ -1,12 +1,12 @@
 # Threads
 
-Generated 2026-12-28 00:00 EST. Do not edit; this file is overwritten.
+Generated 2026-12-28 09:40 EST. Do not edit; this file is overwritten.
 
 ## Waiting on you
 
 | Thread | Next step | Waiting on you | Priority | Updated |
 | --- | --- | --- | --- | --- |
-| [One reusable agent orchestration method across projects](orchestration/THREAD.md) | Walk the owner through the eight decisions at the end of the options doc, starting with layer 1 (thin personal plugin or adopt), and record each answer under Decisions | Read the options doc and decide the eight items in its "Decisions for the owner" section; the first is whether layer 1 is a thin personal plugin | 2 | 1 day ago |
+| [One reusable agent orchestration method across projects](orchestration/THREAD.md) | Get the owner's answers on the remaining layer 1 decisions (plugin or adopt, form of the orchestrator, trial project) and record them under Decisions | Decide layer 1: thin personal plugin or adopt a framework, the form of the orchestrator, and which project hosts the first trial | 2 | today |
 
 ## Active
 
