@@ -5,7 +5,7 @@ kind: investigation        # idea | investigation | project | task
 privacy: cloud-ok          # cloud-ok only in this repository
 status: active             # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 1                # 1 high to 3 low, set by the owner
-updated: 2026-11-30
+updated: 2026-12-28
 next_step: Run the day-one tests in docs/DAY-ONE-TESTS.md and record the results here
 waiting_on_owner: Create the coding-project and infrastructure threads for the pilot
 ---
@@ -37,6 +37,8 @@ All parked until the thread contract works in a two-week pilot.
 - 2026-11-30 Pilot runs on the workstation in Docker: frontend, one worker, supervisor.
 - 2026-11-30 Image and compose changes apply without a gate during the pilot only.
 - 2026-11-30 Make-or-buy on OpenClaw is parked.
+- 2026-12-28 Existing project containers are to replace the Chief-built worker once a
+  connection works; the how is worked out in the `project-links` thread.
 
 ## Open questions
 

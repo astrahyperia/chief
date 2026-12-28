@@ -3,11 +3,11 @@ id: project-links
 title: Connect Chief to software projects already running in containers
 kind: investigation        # idea | investigation | project | task
 privacy: cloud-ok          # cloud-ok only in this repository
-status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
+status: waiting-on-agent   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Write a one-page comparison of the four connection options below against the constraints, with a recommendation and the smallest trial on one named project
-waiting_on_owner: Name the projects and their containers (how each is started, and whether Claude Code already runs inside), and say whether Chief should only brief on them or also dispatch work into them
+next_step: Read the worker's option comparison (dispatched 2026-12-28, result under run/dispatch/), bring its recommendation to the owner, and pick one project for the trial
+waiting_on_owner: Name the one project and container to trial the connection on first
 ---
 
 ## Goal
@@ -58,11 +58,25 @@ Draft by Chief from one sentence of the owner's; correct it.
 
 ## Decisions
 
+- 2026-12-28 Must cover containers started as devcontainers, compose stacks
+  and plain `docker run`, on this host and on other hosts, including projects
+  that do not exist yet.
+- 2026-12-28 Claude Code already runs inside every existing project container;
+  the design may assume it.
+- 2026-12-28 Chief both briefs on these projects and dispatches work into them.
+- 2026-12-28 Connected project containers replace the Chief-built worker.
+  Work starts now, not after the day-one tests. Supersedes the single-worker
+  setup of 2026-11-30 in `chief-design` once a connection works; the worker
+  stays until then.
+
 ## Open questions
 
-- Which projects, how many, and on which host do their containers run?
-- Does this replace the single-worker pilot setup (decision of 2026-11-30 in
-  `chief-design`) or sit beside it?
+- Which project is the first trial, and which other host is involved?
+- Chief's reading, not a decision: other hosts and no new ports point to
+  option 1, and replacing the worker rules out option 3. The comparison
+  should test this rather than assume it.
+- With the worker gone, what runs `chief-dispatch` jobs and how do other-host
+  containers read and write thread files?
 - Option 1 rests on cross-container messaging, a day-one test in
   `chief-design` whose result is not recorded. Has it been seen to work?
 - Is the trial project for `orch-plugin` one of these projects?
