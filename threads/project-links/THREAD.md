@@ -7,7 +7,7 @@ status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | park
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
 next_step: Once a session named Isolinear is listed as idle, send it the read-only brief request, then a small toolchain job, and record both replies here (same two-part trial as Engage)
-waiting_on_owner: Start the standing Remote Control session in the Isolinear container (all three sessions named Isolinear are listed offline) and say which host it runs on; renew the frontend and worker logins before 2026-12-30
+waiting_on_owner: Tell Chief when the Isolinear container's standing session is up (all three sessions named Isolinear were still offline at the last check); renew the frontend and worker logins before 2026-12-30
 ---
 
 ## Goal
@@ -85,7 +85,8 @@ Fallback on this host: SSH from Chief (option 2).
 - 2026-12-28 Busy projects: when another session is already working in a
   project, Chief asks the owner each time how to proceed (separate worktree,
   wait, or brief only). No standing rule.
-- 2026-12-28 Second project to connect is Isolinear.
+- 2026-12-28 Second project to connect is Isolinear. It runs on the same
+  workstation, so the other-host trial stays open.
 
 ## Open questions
 

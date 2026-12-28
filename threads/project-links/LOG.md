@@ -14,3 +14,4 @@ One line per working session, newest last.
 - 2026-12-28 · Chief (frontend) · owner closed the stray Windows Engage session and set the naming assumption (containers, bare project name) and the busy-project rule (ask each time); decisions recorded; next is the OPERATIONS.md section
 - 2026-12-28 · Chief (frontend) · trimmed the options list to a pointer at OPTIONS.md; added the provisional section "Handing work to a project session" to docs/OPERATIONS.md
 - 2026-12-28 · Chief (frontend) · owner asked to connect Isolinear; all three sessions listed under that name are offline, so nothing was sent; waiting for the owner to start its standing session
+- 2026-12-28 · Chief (frontend) · owner said Isolinear is on the same workstation and is being started; rechecked after 90 seconds, still offline, nothing sent
