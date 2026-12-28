@@ -6,8 +6,8 @@ privacy: cloud-ok          # cloud-ok only in this repository
 status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Get the owner's answers on the remaining layer 1 decisions (plugin or adopt, form of the orchestrator, trial project) and record them under Decisions
-waiting_on_owner: Decide layer 1: thin personal plugin or adopt a framework, the form of the orchestrator, and which project hosts the first trial
+next_step: Get the owner's choice on delivery (personal plugin by default with submodule as the exception, or submodule everywhere), then open a build thread for the layer 1 trial on a software project
+waiting_on_owner: Choose how layer 1 is delivered: personal plugin, git submodule per project, or plugin by default with submodule where a project needs it; and name the software project for the trial
 ---
 
 ## Goal
@@ -28,60 +28,25 @@ recommendation with options, not a build.
 
 ## Where things are
 
-- Created 2026-12-27 by Chief at the owner's request. Interview and research
-  done the same day; the options doc is complete and awaits discussion.
-- Options doc: https://claude.ai/artifact/WUyyzSQzYuKFEq3tHC4mHE
-- The owner's current pattern, repeated with variations per project:
-  - a top-level orchestrator agent for one workstream inside a larger project;
-  - work split into tasks, one executing subagent per task, and dedicated
-    reviewer agents after completion;
-  - where it fits, tasks grouped under a sub-orchestrator;
-  - every task, group and gate drafted in advance and stored in one plan
-    folder, with a fresh orchestration session pointed at that folder.
-- Related: `work-tracking` (overlaps on task state, claiming and
-  dependencies; decide the boundary early), `chief-design` (plain files the
-  owner owns; no per-token API spend).
-
-## Research result in brief (2026-12-27, detail in the options doc)
-
-- Recommended: make a thin layer, in three layers decided separately.
-  Layer 1 a private Claude Code plugin with the owner's plan format; layer 2
-  a scripted outer loop that starts a fresh session per stage and acts as
-  watchdog; layer 3 a roadmap and decision briefs as markdown in git.
-- Evidence supports four method changes: acceptance checks up front with
-  tasks detailed per stage, a flat orchestrator, coarser chunks per
-  executor, review at stage end instead of every task (this one contested).
-- Closest things to adopt whole: Superpowers (software only), Archon (a
-  local engine), Backlog.md 2.x (tracker with a question inbox).
+- Created 2026-12-27 by Chief. Interview and research done that day; the
+  owner is now working through the decisions.
+- Options doc (requirements table, evidence, options, eight decisions):
+  https://claude.ai/artifact/WUyyzSQzYuKFEq3tHC4mHE
+- The owner's pattern before this work: an orchestrator per workstream, one
+  executor subagent per task, reviewer agents, optional sub-orchestrators,
+  the whole plan pre-drafted in one folder, a fresh session per run.
+- Recommendation: make a thin layer, decided in three layers. Layer 1 the
+  owner's plan format, role agents and skills; layer 2 a scripted outer
+  loop that starts a fresh session per stage and acts as watchdog; layer 3
+  a roadmap and decision briefs as markdown in git.
+- What drives the design: the owner's limit is time on coarse decisions and
+  trust in results, not task planning; runs are unattended, under about 30
+  tasks, one workstream at a time, subscription only; other agents later.
 - Risk: docs say `--bare`, which ignores the subscription login, will become
   the default for `claude -p`.
-- The research was done by four subagents; Chief did not open the sources.
-
-## Requirements from the interview
-
-Interview of 2026-12-27, five rounds. Full table is in the options doc.
-
-- The single-workstream pattern works; keep plan-as-files, separate
-  reviewers and a fresh session per run unless research shows better.
-- Biggest gap is above one session: one workstream over many sessions,
-  chained workstreams, a watchdog that restarts stalled runs, and status
-  with alerts across projects.
-- Scope is limited by the owner's time on coarse decisions (requirements,
-  what is next, open questions) and by trust in the result, not by
-  fine-grained task planning.
-- Trust comes from acceptance checks written in the plan, evidence in the
-  final report, and a track record at growing scope.
-- Decisions should reach the owner as batched briefs with options and a
-  recommendation, or as a live interview when shaping a workstream.
-- Agents keep the roadmap and propose the next workstream; the owner
-  approves. The roadmap lives in mixed places today.
-- Runs are almost always unattended, usually under 30 tasks, one workstream
-  at a time, on the owner's machines or CI. Cloud sessions are possible.
-- Claude Code only today; other agents later in any role.
-- Covers software, research and writing, infrastructure, and data work.
-- Subscription only. The state store is open (files, local tool, local
-  service or hosted service).
-- A plan review before the run only if it earns its cost.
+- The research came from four subagents; Chief did not open the sources.
+- Related: `work-tracking` (overlaps on task state and dependencies),
+  `chief-design` (no per-token API spend).
 
 ## Decisions
 
@@ -96,11 +61,21 @@ Interview of 2026-12-27, five rounds. Full table is in the options doc.
   sub-orchestrators under about 30 tasks; coarser chunks per executor with
   the full spec; deterministic checks on every chunk with independent
   review at stage end and on risky work.
+- 2026-12-28 Inside a stage the orchestrator is a session that reads the
+  state files; a saved workflow is used only for parallel fan-out.
+- 2026-12-28 The first trial of layer 1 runs on a software project.
+- 2026-12-28 Adopting Superpowers or Archon for layer 1 is not being
+  pursued; the owner narrowed delivery to own content as a personal plugin
+  or as a git submodule in each project.
 
 ## Open questions
 
-- Seven of the eight decisions in the options doc are still open; the
-  method changes (item 2) were accepted on 2026-12-28.
+- Layer 1 delivery: plugin, submodule, or plugin with submodule as the
+  exception. Comparison is in the options doc under Layer 1. Unverified:
+  whether cloud sessions fetch submodules, and whether executor worktrees
+  get them populated.
+- Decisions 4 to 8 in the options doc (layers 2 and 3, unanswered briefs,
+  second-model reviewer) are still open.
 - Should the outer loop and watchdog live inside Chief or stand alone?
   Chief's day-one tests have not run.
 - Does the layer 3 choice also settle `work-tracking`?

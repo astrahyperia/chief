@@ -1,12 +1,12 @@
 # Threads
 
-Generated 2026-12-28 09:40 EST. Do not edit; this file is overwritten.
+Generated 2026-12-28 09:49 EST. Do not edit; this file is overwritten.
 
 ## Waiting on you
 
 | Thread | Next step | Waiting on you | Priority | Updated |
 | --- | --- | --- | --- | --- |
-| [One reusable agent orchestration method across projects](orchestration/THREAD.md) | Get the owner's answers on the remaining layer 1 decisions (plugin or adopt, form of the orchestrator, trial project) and record them under Decisions | Decide layer 1: thin personal plugin or adopt a framework, the form of the orchestrator, and which project hosts the first trial | 2 | today |
+| [One reusable agent orchestration method across projects](orchestration/THREAD.md) | Get the owner's choice on delivery (personal plugin by default with submodule as the exception, or submodule everywhere), then open a build thread for the layer 1 trial on a software project | Choose how layer 1 is delivered: personal plugin, git submodule per project, or plugin by default with submodule where a project needs it; and name the software project for the trial | 2 | today |
 
 ## Active
 
