@@ -6,8 +6,8 @@ privacy: cloud-ok          # cloud-ok only in this repository
 status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Get the owner's choice on delivery (personal plugin by default with submodule as the exception, or submodule everywhere), then open a build thread for the layer 1 trial on a software project
-waiting_on_owner: Choose how layer 1 is delivered: personal plugin, git submodule per project, or plugin by default with submodule where a project needs it; and name the software project for the trial
+next_step: Take decisions 4 to 8 in the options doc (layers 2 and 3, unanswered briefs, second-model reviewer) with the owner, now or once the layer 1 trial in `orch-plugin` has reported
+waiting_on_owner: Say whether to decide layers 2 and 3 now or after the layer 1 trial has run
 ---
 
 ## Goal
@@ -67,13 +67,14 @@ recommendation with options, not a build.
 - 2026-12-28 Adopting Superpowers or Archon for layer 1 is not being
   pursued; the owner narrowed delivery to own content as a personal plugin
   or as a git submodule in each project.
+- 2026-12-28 Layer 1 delivery: one git repository as the single source,
+  delivered as a personal plugin by default, and as a submodule only in a
+  project that needs a pinned version or an in-repo path for other agents.
+- 2026-12-28 Layer 1 is decided. Building and trialling it is the
+  `orch-plugin` thread, since this thread ends at a recommendation.
 
 ## Open questions
 
-- Layer 1 delivery: plugin, submodule, or plugin with submodule as the
-  exception. Comparison is in the options doc under Layer 1. Unverified:
-  whether cloud sessions fetch submodules, and whether executor worktrees
-  get them populated.
 - Decisions 4 to 8 in the options doc (layers 2 and 3, unanswered briefs,
   second-model reviewer) are still open.
 - Should the outer loop and watchdog live inside Chief or stand alone?

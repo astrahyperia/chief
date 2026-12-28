@@ -1,12 +1,13 @@
 # Threads
 
-Generated 2026-12-28 09:49 EST. Do not edit; this file is overwritten.
+Generated 2026-12-28 09:52 EST. Do not edit; this file is overwritten.
 
 ## Waiting on you
 
 | Thread | Next step | Waiting on you | Priority | Updated |
 | --- | --- | --- | --- | --- |
-| [One reusable agent orchestration method across projects](orchestration/THREAD.md) | Get the owner's choice on delivery (personal plugin by default with submodule as the exception, or submodule everywhere), then open a build thread for the layer 1 trial on a software project | Choose how layer 1 is delivered: personal plugin, git submodule per project, or plugin by default with submodule where a project needs it; and name the software project for the trial | 2 | today |
+| [Build and trial the layer 1 orchestration plugin](orch-plugin/THREAD.md) | Draft a one-page spec of the plan format and state files (acceptance file, progress log, decisions log, chunk brief, verdict words, final report) and the repository layout, for the owner to review before anything is built | Confirm this build should start, name the software project and workstream for the trial, and point to one existing per-project variant to port from | 2 | today |
+| [One reusable agent orchestration method across projects](orchestration/THREAD.md) | Take decisions 4 to 8 in the options doc (layers 2 and 3, unanswered briefs, second-model reviewer) with the owner, now or once the layer 1 trial in `orch-plugin` has reported | Say whether to decide layers 2 and 3 now or after the layer 1 trial has run | 2 | today |
 
 ## Active
 
