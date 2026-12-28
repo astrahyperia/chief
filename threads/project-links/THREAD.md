@@ -3,10 +3,10 @@ id: project-links
 title: Connect Chief to software projects already running in containers
 kind: investigation        # idea | investigation | project | task
 privacy: cloud-ok          # cloud-ok only in this repository
-status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
+status: active   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Run the same two-part trial (read-only brief, then a read-only toolchain probe) on a project container on another host, once the owner names it and its standing session is listed
+next_step: Compare how each container (Engage, Isolinear, Scale, chief-worker) launches its Remote Control session, by asking each standing session read-only questions, and write LAUNCH.md with the problems found and one approach to standardize on; do not disturb the work running in Engage
 waiting_on_owner: Renew the frontend and worker logins before 2026-12-30; name a project on another host for the trial that must pass before the worker is retired
 ---
 
