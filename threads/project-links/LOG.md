@@ -17,3 +17,7 @@ One line per working session, newest last.
 - 2026-12-28 · Chief (frontend) · owner said Isolinear is on the same workstation and is being started; rechecked after 90 seconds, still offline, nothing sent
 - 2026-12-28 · Chief (frontend) · rechecked at the owner's request: the three sessions named Isolinear are still offline and no new one is listed; nothing sent
 - 2026-12-28 · Chief (frontend) · owner set Isolinear aside and asked for the scale project; no session named scale is listed and the six scale-related sessions are offline; nothing sent
+- 2026-12-28 · Chief (frontend) · third check: Scale and a new Isolinear session are idle; read-only brief sent to both, replies not yet seen
+- 2026-12-28 · Chief (frontend) · Scale brief reply received and recorded (pass); sent Scale a strictly read-only toolchain probe with no device contact; Isolinear has not replied yet
+- 2026-12-28 · Chief (frontend) · Isolinear brief reply received and recorded (pass); sent Isolinear a strictly read-only toolchain probe; Scale's probe reply not yet seen
+- 2026-12-28 · Chief (frontend) · Scale probe reply recorded (ruff and pytest collection, all exit 0); per-project details moved to PROJECTS.md and the state file compacted to a page, no decision dropped; Isolinear probe reply still owed

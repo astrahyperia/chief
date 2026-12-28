@@ -1,6 +1,6 @@
 # Threads
 
-Generated 2026-12-28 12:46 EST. Do not edit; this file is overwritten.
+Generated 2026-12-28 12:57 EST. Do not edit; this file is overwritten.
 
 ## Waiting on you
 
@@ -8,7 +8,12 @@ Generated 2026-12-28 12:46 EST. Do not edit; this file is overwritten.
 | --- | --- | --- | --- | --- |
 | [Build and trial the layer 1 orchestration plugin](orch-plugin/THREAD.md) | Draft a one-page spec of the plan format and state files (acceptance file, progress log, decisions log, chunk brief, verdict words, final report) and the repository layout, for the owner to review before anything is built | Confirm this build should start, name the software project and workstream for the trial, and point to one existing per-project variant to port from | 2 | today |
 | [One reusable agent orchestration method across projects](orchestration/THREAD.md) | Take decisions 4 to 8 in the options doc (layers 2 and 3, unanswered briefs, second-model reviewer) with the owner, now or once the layer 1 trial in `orch-plugin` has reported | Say whether to decide layers 2 and 3 now or after the layer 1 trial has run | 2 | today |
-| [Connect Chief to software projects already running in containers](project-links/THREAD.md) | Once a standing session for a second project (scale or Isolinear) is listed as idle under the project's name, send it the read-only brief request, then a small toolchain job, and record both replies here | Start a standing session named for the project in the scale container (`claude remote-control --name Scale`, as Engage does) and tell Chief; renew the frontend and worker logins before 2026-12-30 | 2 | today |
+
+## Waiting on an agent
+
+| Thread | Next step | Waiting on you | Priority | Updated |
+| --- | --- | --- | --- | --- |
+| [Connect Chief to software projects already running in containers](project-links/THREAD.md) | Record the replies to the read-only toolchain probes sent 2026-12-28 to Scale and Isolinear; with both in, three projects on this host are connected and the other-host trial is what remains | Renew the frontend and worker logins before 2026-12-30 | 2 | today |
 
 ## Active
 
