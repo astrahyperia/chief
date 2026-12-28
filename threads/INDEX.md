@@ -1,6 +1,6 @@
 # Threads
 
-Generated 2026-12-28 09:52 EST. Do not edit; this file is overwritten.
+Generated 2026-12-28 11:31 EST. Do not edit; this file is overwritten.
 
 ## Waiting on you
 
@@ -8,6 +8,7 @@ Generated 2026-12-28 09:52 EST. Do not edit; this file is overwritten.
 | --- | --- | --- | --- | --- |
 | [Build and trial the layer 1 orchestration plugin](orch-plugin/THREAD.md) | Draft a one-page spec of the plan format and state files (acceptance file, progress log, decisions log, chunk brief, verdict words, final report) and the repository layout, for the owner to review before anything is built | Confirm this build should start, name the software project and workstream for the trial, and point to one existing per-project variant to port from | 2 | today |
 | [One reusable agent orchestration method across projects](orchestration/THREAD.md) | Take decisions 4 to 8 in the options doc (layers 2 and 3, unanswered briefs, second-model reviewer) with the owner, now or once the layer 1 trial in `orch-plugin` has reported | Say whether to decide layers 2 and 3 now or after the layer 1 trial has run | 2 | today |
+| [Connect Chief to software projects already running in containers](project-links/THREAD.md) | Write a one-page comparison of the four connection options below against the constraints, with a recommendation and the smallest trial on one named project | Name the projects and their containers (how each is started, and whether Claude Code already runs inside), and say whether Chief should only brief on them or also dispatch work into them | 2 | today |
 
 ## Active
 
