@@ -28,7 +28,8 @@ The frontend uses the worker's method. Its login ends 2026-12-30 13:58 UTC.
 ## Problems, and the symptoms they explain
 
 1. **Isolinear and chief-worker are the same checkout** (`C:\work\lcars`) [seen: same
-   commit, same uncommitted files, same file time]. Work sent to both can collide.
+   commit, same uncommitted files, same file time]. Work sent to both can collide. The owner decided
+   on 2026-12-28 that Isolinear work goes only to the Isolinear session.
 2. **Isolinear's automatic start does not work.** The script ran at 17:39 UTC and left
    an empty log and no process. Cause not known. The live one was started about 17:55.
    *Explains the slow appearance:* there was no server to list until then. Scale's also
