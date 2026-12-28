@@ -6,8 +6,8 @@ privacy: cloud-ok          # cloud-ok only in this repository
 status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Renew the frontend and worker logins (both end 2026-12-30), then run day-one test 4 (Chief messages the worker and gets a reply) and record the result here; it decides whether option 1 in OPTIONS.md is viable
-waiting_on_owner: Name the one project and container to trial the connection on first
+next_step: Record the outcome of day-one test 4 (test message sent 2026-12-28 11:45 to both listed chief-worker sessions; a reply in Chief's session is a pass, none is a fail) here and in chief-design, then run trial step 1 in OPTIONS.md on the named project
+waiting_on_owner: Name the one project and container to trial on first; renew the frontend and worker logins before they end on 2026-12-30
 ---
 
 ## Goal
@@ -31,6 +31,8 @@ Draft by Chief from one sentence of the owner's; correct it.
   `PROJECT_DIR` (currently `/mnt/c/work/lcars/`), reached by cross-session
   message to `chief-worker` or by `chief-dispatch`. See `../../docs/OPERATIONS.md`
   and `../../docker-compose.yml`.
+- Option comparison and trial plan from the worker: `OPTIONS.md` (recommends
+  option 1, a named Remote Control session per container).
 - Pilot design and its open tests: `../chief-design/THREAD.md`.
 
 ## Options compared
