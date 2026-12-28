@@ -5,9 +5,9 @@ kind: investigation        # idea | investigation | project | task
 privacy: cloud-ok          # cloud-ok only in this repository
 status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
-updated: 2026-12-27
-next_step: Walk the owner through the eight decisions at the end of the options doc, starting with layer 1 (thin personal plugin or adopt), and record each answer under Decisions
-waiting_on_owner: Read the options doc and decide the eight items in its "Decisions for the owner" section; the first is whether layer 1 is a thin personal plugin
+updated: 2026-12-28
+next_step: Get the owner's answers on the remaining layer 1 decisions (plugin or adopt, form of the orchestrator, trial project) and record them under Decisions
+waiting_on_owner: Decide layer 1: thin personal plugin or adopt a framework, the form of the orchestrator, and which project hosts the first trial
 ---
 
 ## Goal
@@ -91,10 +91,16 @@ Interview of 2026-12-27, five rounds. Full table is in the options doc.
 - 2026-12-27 Subscription-only applies here; the plain-files rule from
   `chief-design` does not bind this thread.
 - 2026-12-27 Output is an options doc, then a discussion.
+- 2026-12-28 All four method changes accepted: acceptance checks and gates
+  fixed up front with tasks detailed per stage; a flat orchestrator with no
+  sub-orchestrators under about 30 tasks; coarser chunks per executor with
+  the full spec; deterministic checks on every chunk with independent
+  review at stage end and on risky work.
 
 ## Open questions
 
-- The eight decisions listed in the options doc, none answered yet.
+- Seven of the eight decisions in the options doc are still open; the
+  method changes (item 2) were accepted on 2026-12-28.
 - Should the outer loop and watchdog live inside Chief or stand alone?
   Chief's day-one tests have not run.
 - Does the layer 3 choice also settle `work-tracking`?
