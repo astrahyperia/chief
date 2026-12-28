@@ -6,8 +6,8 @@ privacy: cloud-ok          # cloud-ok only in this repository
 status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Write the two rules option 1 still lacks into OPTIONS.md, as a short proposal for the owner: how each project session gets one unambiguous name, and how a Chief-sent job shares a working tree with a running orchestration
-waiting_on_owner: Choose the session naming rule and the shared working tree rule (asked 2026-12-28); renew the frontend and worker logins before 2026-12-30
+next_step: Once a session named Isolinear is listed as idle, send it the read-only brief request, then a small toolchain job, and record both replies here (same two-part trial as Engage)
+waiting_on_owner: Start the standing Remote Control session in the Isolinear container (all three sessions named Isolinear are listed offline) and say which host it runs on; renew the frontend and worker logins before 2026-12-30
 ---
 
 ## Goal
@@ -35,24 +35,11 @@ Draft by Chief from one sentence of the owner's; correct it.
   option 1, a named Remote Control session per container).
 - Pilot design and its open tests: `../chief-design/THREAD.md`.
 
-## Options compared
+## Options
 
-Full comparison in `OPTIONS.md` (2026-12-28). It recommends option 1, provided
-messages pass between containers. The owner has not decided yet.
-
-1. **Session in each project container.** Install Claude Code there, run a
-   named Remote Control session, Chief messages it by name. Needs no new
-   mounts on Chief. Open: how the session sees its thread file (mount `/chief`
-   or a `CLAUDE.md` import), login per container, updates.
-2. **SSH from Chief into the project container.** Extend `chief-dispatch` to
-   run headless jobs over SSH. Needs an SSH server and a key in each project
-   container, and a network path between them.
-3. **Mount more project folders into the one worker.** Simple, but the agent
-   runs in the worker's image, not the project's running container, so it
-   does not use the project's toolchain or services.
-4. **`docker exec` through the supervisor.** A new supervisor verb that runs
-   a job in a named container. Keeps the socket away from agents but widens
-   what the supervisor accepts.
+Four were compared in `OPTIONS.md`. Working choice: option 1, a standing
+Remote Control session in each project container, addressed by name.
+Fallback on this host: SSH from Chief (option 2).
 
 ## Constraints
 
@@ -73,7 +60,6 @@ messages pass between containers. The owner has not decided yet.
   Work starts now, not after the day-one tests. Supersedes the single-worker
   setup of 2026-11-30 in `chief-design` once a connection works; the worker
   stays until then.
-
 - 2026-12-28 Day-one test 4 passed: Chief listed `chief-worker` and got a
   reply from it across containers. Option 1 is viable and is the working choice.
 - 2026-12-28 First trial project is Engage.
@@ -92,23 +78,24 @@ messages pass between containers. The owner has not decided yet.
   the Linux container (hostname `Engage`, `/workspaces/engage`), one on the
   Windows host CT-1409 (`C:\work\git\engage`). Same branch and commit. A bare
   name does not say which machine answers.
+- 2026-12-28 Naming: agents and workspaces are assumed to run in containers, one
+  standing session per project under the bare project name. The Windows
+  session named Engage was a stray and the owner closed it. If two ever need
+  telling apart, the differentiator goes in the session name.
+- 2026-12-28 Busy projects: when another session is already working in a
+  project, Chief asks the owner each time how to proceed (separate worktree,
+  wait, or brief only). No standing rule.
+- 2026-12-28 Second project to connect is Isolinear.
 
 ## Open questions
 
-- Two agents in one working tree: a Chief-sent job and a running
-  orchestration share the checkout and cargo's locks. Needs a rule (a
-  separate worktree, or wait for idle) before Chief dispatches real work.
-
+- Which project on another host is the second trial?
+- Not yet tried: a job that builds or edits, a container restart (does Chief
+  find the session again by name), and what replaces `chief-dispatch` job
+  records once the worker is gone.
+- Does the owner accept about one browser login per container each month?
 - Engage's `CLAUDE.md` still says "Design stage... no code yet"; the session
   flagged it as out of date. For the owner or an Engage session to fix, not Chief.
-- Which list ref ([6dc3c3] or [bd8b65]) is the container and which is Windows
-  is not known; replies come back under a different id than the list shows.
-
-- Session names are not unique: two live sessions are both listed as
-  `chief-worker`, and both answered. Chief needs one unambiguous name per
-  project; why the worker has two is not yet known.
-
-- Which project is the first trial, and which other host is involved?
-- Does the owner accept option 1, with thread updates carried in messages and
-  written by Chief, and about one browser login per container each month?
+- Two live sessions are both listed as `chief-worker`, same container; both
+  answered. Cause not known. Moot once the worker is retired.
 - Is the trial project for `orch-plugin` one of these projects?

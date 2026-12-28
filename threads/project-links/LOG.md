@@ -11,3 +11,6 @@ One line per working session, newest last.
 - 2026-12-28 · Chief (frontend) · Engage brief reply received and recorded (pass); sent a small read-only toolchain job to the same session, told to stay clear of the running p1-g2 work
 - 2026-12-28 · Chief (frontend) · Engage job reply received and recorded (toolchain versions, cargo fmt check exit 0); trial step 2 complete; step 3 waits on the owner restarting the Engage container
 - 2026-12-28 · Chief (frontend) · second Engage session replied: it is a Windows host session (CT-1409), not the container, which explains the duplicate name; owner skipped the restart test; next is the naming rule and shared working tree rule
+- 2026-12-28 · Chief (frontend) · owner closed the stray Windows Engage session and set the naming assumption (containers, bare project name) and the busy-project rule (ask each time); decisions recorded; next is the OPERATIONS.md section
+- 2026-12-28 · Chief (frontend) · trimmed the options list to a pointer at OPTIONS.md; added the provisional section "Handing work to a project session" to docs/OPERATIONS.md
+- 2026-12-28 · Chief (frontend) · owner asked to connect Isolinear; all three sessions listed under that name are offline, so nothing was sent; waiting for the owner to start its standing session

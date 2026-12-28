@@ -33,6 +33,31 @@ prompts during the run, so anything that would prompt is denied, and the job
 is told to write its question into `waiting_on_owner` and stop. Results are in
 `run/dispatch/<job>/`.
 
+## Handing work to a project session
+
+Provisional, from the `project-links` thread. Tried on one project (Engage)
+on this host on 2026-12-28; not yet tried on another host or across a
+container restart.
+
+A project that runs in its own container keeps a standing session there,
+started with `claude remote-control --name <Project>`. Chief reaches it the
+same way as the worker's standing session:
+
+1. List sessions and find the one with the project's name. Agents are assumed
+   to run in containers, one standing session per project. If two rows share
+   the name, ask each for its hostname before sending work.
+2. Send a read-only brief request first: hostname, folder, branch, last
+   commit, uncommitted changes, and whether another session is working there.
+3. If the project is busy, ask the owner how to proceed (separate worktree,
+   wait, or brief only). There is no standing rule.
+4. Send the job in the message itself: goal, next step and constraints from
+   the thread. The project session cannot read `/chief`.
+5. Write the reply into the thread's `THREAD.md` and `LOG.md`. Only the
+   frontend commits.
+
+Nothing reports back unless the project session replies, so silence is not a
+result. Both ends need a current claude.ai login.
+
 ## Asking the supervisor to act
 
 ```bash

@@ -1,6 +1,6 @@
 # Threads
 
-Generated 2026-12-28 12:24 EST. Do not edit; this file is overwritten.
+Generated 2026-12-28 12:31 EST. Do not edit; this file is overwritten.
 
 ## Waiting on you
 
@@ -8,7 +8,7 @@ Generated 2026-12-28 12:24 EST. Do not edit; this file is overwritten.
 | --- | --- | --- | --- | --- |
 | [Build and trial the layer 1 orchestration plugin](orch-plugin/THREAD.md) | Draft a one-page spec of the plan format and state files (acceptance file, progress log, decisions log, chunk brief, verdict words, final report) and the repository layout, for the owner to review before anything is built | Confirm this build should start, name the software project and workstream for the trial, and point to one existing per-project variant to port from | 2 | today |
 | [One reusable agent orchestration method across projects](orchestration/THREAD.md) | Take decisions 4 to 8 in the options doc (layers 2 and 3, unanswered briefs, second-model reviewer) with the owner, now or once the layer 1 trial in `orch-plugin` has reported | Say whether to decide layers 2 and 3 now or after the layer 1 trial has run | 2 | today |
-| [Connect Chief to software projects already running in containers](project-links/THREAD.md) | Write the two rules option 1 still lacks into OPTIONS.md, as a short proposal for the owner: how each project session gets one unambiguous name, and how a Chief-sent job shares a working tree with a running orchestration | Choose the session naming rule and the shared working tree rule (asked 2026-12-28); renew the frontend and worker logins before 2026-12-30 | 2 | today |
+| [Connect Chief to software projects already running in containers](project-links/THREAD.md) | Once a session named Isolinear is listed as idle, send it the read-only brief request, then a small toolchain job, and record both replies here (same two-part trial as Engage) | Start the standing Remote Control session in the Isolinear container (all three sessions named Isolinear are listed offline) and say which host it runs on; renew the frontend and worker logins before 2026-12-30 | 2 | today |
 
 ## Active
 
