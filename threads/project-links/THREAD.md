@@ -6,8 +6,8 @@ privacy: cloud-ok          # cloud-ok only in this repository
 status: active   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Compare how each container (Engage, Isolinear, Scale, chief-worker) launches its Remote Control session, by asking each standing session read-only questions, and write LAUNCH.md with the problems found and one approach to standardize on; do not disturb the work running in Engage
-waiting_on_owner: Renew the frontend and worker logins before 2026-12-30; name a project on another host for the trial that must pass before the worker is retired
+next_step: Owner reads LAUNCH.md and decides whether to adopt its standard start method (rc-serve as the container main command); then Chief hands the Isolinear and Scale changes to whoever the owner names
+waiting_on_owner: Adopt the start method in LAUNCH.md for Isolinear and Scale, yes or no; which of Isolinear and chief-worker takes work, since both use C:\work\lcars; renew the frontend login before 2026-12-30 08:58 and the worker login before 14:14 Eastern; name a project on another host for the trial
 ---
 
 ## Goal
@@ -34,6 +34,7 @@ Draft by Chief from one sentence of the owner's; correct it.
 - Option comparison and trial plan from the worker: `OPTIONS.md` (recommends
   option 1, a named Remote Control session per container).
 - What each connected project reported: `PROJECTS.md`.
+- How each container starts Remote Control, and the recommended standard: `LAUNCH.md`.
 - Pilot design and its open tests: `../chief-design/THREAD.md`.
 
 ## Options
@@ -76,6 +77,11 @@ Fallback on this host: SSH from Chief (option 2).
   invisible to Chief; each daemon start leaves a new row under the same name
   and old rows stay listed as offline (Isolinear four rows, Engage two), so
   Chief messages the idle one and checks its folder.
+- 2026-12-28 Correction to the finding above: a start within about four hours
+  of the last stop reuses the old session; only a longer gap leaves a new row.
+  The two `chief-worker` rows are two sessions of one server; either works.
+- 2026-12-28 Finding: Isolinear and `chief-worker` use the same checkout,
+  `C:\work\lcars`. Until the owner decides, Chief treats them as one busy project.
 
 ## Open questions
 
@@ -84,6 +90,8 @@ Fallback on this host: SSH from Chief (option 2).
   replaces `chief-dispatch` job records once the worker is gone.
 - "Dubious ownership" breaks plain `git` in Scale and Isolinear. One fix by
   the owner is needed before Chief dispatches git work there.
-- Two sessions are both listed idle as `chief-worker`; cause not known.
+- Does the owner adopt the standard start method in `LAUNCH.md`? Proposed, not decided.
+- Which of Isolinear and `chief-worker` takes work on the shared checkout?
+- Why did Isolinear's scripted start die at 17:39 UTC on 2026-12-28?
 - Does the owner accept about one browser login per container each month?
 - Is the trial project for `orch-plugin` one of these projects?
