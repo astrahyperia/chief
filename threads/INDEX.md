@@ -1,6 +1,6 @@
 # Threads
 
-Generated 2026-12-29 00:04 EST. Do not edit; this file is overwritten.
+Generated 2026-12-29 08:36 EST. Do not edit; this file is overwritten.
 
 ## Waiting on you
 
@@ -8,7 +8,7 @@ Generated 2026-12-29 00:04 EST. Do not edit; this file is overwritten.
 | --- | --- | --- | --- | --- |
 | [Build and trial the layer 1 orchestration plugin](orch-plugin/THREAD.md) | Draft a one-page spec of the plan format and state files (acceptance file, progress log, decisions log, chunk brief, verdict words, final report) and the repository layout, for the owner to review before anything is built | Confirm this build should start, name the software project and workstream for the trial, and point to one existing per-project variant to port from | 2 | 1 day ago |
 | [One reusable agent orchestration method across projects](orchestration/THREAD.md) | Take decisions 4 to 8 in the options doc (layers 2 and 3, unanswered briefs, second-model reviewer) with the owner, now or once the layer 1 trial in `orch-plugin` has reported | Say whether to decide layers 2 and 3 now or after the layer 1 trial has run | 2 | 1 day ago |
-| [Connect Chief to software projects already running in containers](project-links/THREAD.md) | Run the trial brief and one small job on a project on another host, set up with the LAUNCH.md method, once the owner names it | Push Isolinear's main (456f953 plus two earlier commits; its own rules say agents never push main); push Scale's weights-alongside from a VS Code terminal or the Windows checkout (no GitHub credentials for its session); try docker restart on isolinear-dev and scale-dev; say whether Isolinear's docs/DESIGN.md should be updated to match; name a project on another host for the trial | 2 | today |
+| [Connect Chief to software projects already running in containers](project-links/THREAD.md) | Run the trial brief and one small job on a project on another host, set up with the LAUNCH.md method, once the owner names it | Push Isolinear's main (456f953 plus two earlier commits; the owner approved its session's push, but it has no GitHub credentials); push Scale's weights-alongside from a VS Code terminal or the Windows checkout (no GitHub credentials for its session); try docker restart on isolinear-dev and scale-dev; say whether Isolinear's docs/DESIGN.md should be updated to match; name a project on another host for the trial | 2 | today |
 
 ## Active
 

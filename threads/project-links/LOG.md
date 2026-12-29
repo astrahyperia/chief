@@ -37,3 +37,4 @@ One line per working session, newest last.
 - 2026-12-28 · Chief (frontend) · owner asked for both changes to be committed and pushed; sent to the Scale and Isolinear sessions, current branches only, no force and stop if a push would deploy; replies not yet seen
 - 2026-12-28 · Chief (frontend) · Scale session committed its change (028faad on weights-alongside) but could not push: no GitHub credentials in its session; push is with the owner; Isolinear reply not yet seen
 - 2026-12-29 · Chief (frontend) · Isolinear session committed its change (456f953 on main) and held the push because the repo forbids agents to push main; push is with the owner; it also reported one repeatable e2e failure unrelated to this change
+- 2026-12-29 · Chief (frontend) · Isolinear push approved by the owner in its session but failed for lack of GitHub credentials, as in Scale; recorded as a side effect of the rc-serve method in LAUNCH.md; asked the owner how sessions should push

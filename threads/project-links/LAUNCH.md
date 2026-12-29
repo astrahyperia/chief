@@ -120,6 +120,10 @@ the same day: Remote Control started by itself and Claude Code updated to 2.1.35
 - When `CLAUDE_CONFIG_DIR` is newly set, copy the old `.claude.json` into that folder before
   the rebuild, or the trust and first-run questions come back.
 
+- **Side effect:** sessions started this way could not push to GitHub in Scale or Isolinear.
+  VS Code shares its git sign-in with its own terminals, and `rc-serve` runs outside them
+  [inferred]. A session that must push needs its own credentials.
+
 ## What the owner would change
 
 - **Engage:** nothing.

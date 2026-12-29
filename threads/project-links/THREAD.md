@@ -7,7 +7,7 @@ status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | park
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-29
 next_step: Run the trial brief and one small job on a project on another host, set up with the LAUNCH.md method, once the owner names it
-waiting_on_owner: Push Isolinear's main (456f953 plus two earlier commits; its own rules say agents never push main); push Scale's weights-alongside from a VS Code terminal or the Windows checkout (no GitHub credentials for its session); try docker restart on isolinear-dev and scale-dev; say whether Isolinear's docs/DESIGN.md should be updated to match; name a project on another host for the trial
+waiting_on_owner: Push Isolinear's main (456f953 plus two earlier commits; the owner approved its session's push, but it has no GitHub credentials); push Scale's weights-alongside from a VS Code terminal or the Windows checkout (no GitHub credentials for its session); try docker restart on isolinear-dev and scale-dev; say whether Isolinear's docs/DESIGN.md should be updated to match; name a project on another host for the trial
 ---
 
 ## Goal
@@ -115,7 +115,9 @@ Fallback on this host: SSH from Chief (option 2).
   replaces `chief-dispatch` job records once the worker is gone.
 - Should Isolinear's gateway and go2rtc services also restart by themselves?
   Left alone; after a PC restart they stay down while the dev container returns.
-- Scale's session cannot push: no GitHub credentials outside VS Code. Should project
-  sessions get their own, or does the owner push? Not decided.
+- Scale's and Isolinear's sessions cannot push to GitHub: started by `rc-serve`, they
+  probably miss the credentials VS Code shares with its terminals. Isolinear's agent
+  pushes of `deploy` to gitea may be affected too (not tested). Should sessions get
+  their own credentials, or does the owner push? Not decided.
 - Does the owner accept about one browser login per container each month?
 - Is the trial project for `orch-plugin` one of these projects?
