@@ -1,6 +1,9 @@
 # How each container starts Remote Control, and one way to standardize
 
-2026-12-28, Chief. Investigation only; nothing was changed in any container.
+2026-12-28, Chief. **Update, same day:** the owner adopted this. Scale and Isolinear were
+rebuilt with it and checked; Engage already used it. The table and problems below describe
+the state before that. A plain `docker restart` has not been tried in either.
+
 **[seen]** = read in a file, log or process list (project containers: as reported
 by their own session). **[docs]** = Claude Code docs today. **[inferred]** = neither.
 

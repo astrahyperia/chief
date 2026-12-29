@@ -6,8 +6,8 @@ privacy: cloud-ok          # cloud-ok only in this repository
 status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: After the owner rebuilds Isolinear, ask its session read-only to confirm hostname isolinear-dev, one self-started server and plain git; then have it update docs/DESIGN.md line 949 if the owner agrees
-waiting_on_owner: Review Isolinear's uncommitted change, copy .claude.json into the volume, and rebuild; Commit Scale's .devcontainer change (built and checked, still uncommitted); name a project on another host for the trial
+next_step: Run the trial brief and one small job on a project on another host, set up with the LAUNCH.md method, once the owner names it
+waiting_on_owner: Commit the checked changes in Isolinear (six files) and Scale (.devcontainer); try docker restart on isolinear-dev and scale-dev; say whether Isolinear's docs/DESIGN.md should be updated to match; name a project on another host for the trial
 ---
 
 ## Goal
@@ -100,16 +100,17 @@ Fallback on this host: SSH from Chief (option 2).
   covers a rebuild; stopping and starting the container was not tried separately.
 - 2026-12-28 Owner: Isolinear gets the same change, named `isolinear-dev`.
 - 2026-12-28 Frontend and worker logins renewed, to 2027-01-26 and 2027-01-25.
+- 2026-12-28 Finding: Isolinear passed after its rebuild: hostname
+  `isolinear-dev`, one server started by itself, same session row kept, plain
+  `git` works, gateway healthy, other uncommitted work intact. All three
+  projects on this host now start Remote Control by themselves.
 
 ## Open questions
 
 - Which project on another host is the second trial?
 - Not yet tried: a job that builds or edits, a container restart, and what
   replaces `chief-dispatch` job records once the worker is gone.
-- "Dubious ownership" still breaks plain `git` in Isolinear until its rebuild;
-  fixed in Scale.
 - Should Isolinear's gateway and go2rtc services also restart by themselves?
   Left alone; after a PC restart they stay down while the dev container returns.
-- Why did Isolinear's scripted start die at 17:39 UTC on 2026-12-28?
 - Does the owner accept about one browser login per container each month?
 - Is the trial project for `orch-plugin` one of these projects?
