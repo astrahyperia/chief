@@ -2,3 +2,4 @@
 
 One line per working session, newest last.
 - 2026-12-29 · Chief (frontend) · thread created and parked at the owner's request to record the topic for later; no research started
+- 2026-12-29 · Chief (frontend) · unparked; brainstorm with the owner set goal, non-goals, the owner's loops and a seven-station working picture; thread now umbrella for orchestration, orch-plugin and work-tracking (not yet folded)
