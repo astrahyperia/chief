@@ -1,6 +1,6 @@
 # Threads
 
-Generated 2026-12-28 18:49 EST. Do not edit; this file is overwritten.
+Generated 2026-12-28 23:22 EST. Do not edit; this file is overwritten.
 
 ## Waiting on you
 
@@ -16,5 +16,5 @@ Generated 2026-12-28 18:49 EST. Do not edit; this file is overwritten.
 | [Structured knowledge graph for the fleet](knowledge-graph/THREAD.md) | Survey the options (plain files with typed links, embedded graph store, graph database, MCP memory servers) against the criteria below and write a one-page comparison with a recommendation | Name two or three concrete questions an agent should be able to answer from the graph that it cannot answer from thread files today | 2 | 15 days ago |
 | [Work item and backlog tracking for the fleet](work-tracking/THREAD.md) | Survey the options (extend the thread contract, file-based trackers kept in git, GitHub Issues and Projects, a self-hosted tracker) against the criteria below and write a one-page comparison with a recommendation | Say where threads fall short as work items today, for example size, claiming, dependencies, or ordering | 2 | 15 days ago |
 | [Chief, a personal chief-of-staff agent](chief-design/THREAD.md) | Run the day-one tests in docs/DAY-ONE-TESTS.md and record the results here | Create the coding-project and infrastructure threads for the pilot | 1 | today |
-| [Connect Chief to software projects already running in containers](project-links/THREAD.md) | Owner reads LAUNCH.md and decides whether to adopt its standard start method (rc-serve as the container main command); then Chief hands the Isolinear and Scale changes to whoever the owner names | Adopt the start method in LAUNCH.md for Isolinear and Scale, yes or no; renew the frontend login before 2026-12-30 08:58 and the worker login before 14:14 Eastern; name a project on another host for the trial | 2 | today |
+| [Connect Chief to software projects already running in containers](project-links/THREAD.md) | Record the Scale session's reply to the rc-serve job sent 2026-12-28 (diff, checks, rebuild steps) and pass it to the owner for review; Isolinear's change is approved but not yet sent | renew the frontend login before 2026-12-30 08:58 and the worker login before 14:14 Eastern; name a project on another host for the trial | 2 | today |
 

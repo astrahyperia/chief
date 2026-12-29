@@ -6,8 +6,8 @@ privacy: cloud-ok          # cloud-ok only in this repository
 status: active   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Owner reads LAUNCH.md and decides whether to adopt its standard start method (rc-serve as the container main command); then Chief hands the Isolinear and Scale changes to whoever the owner names
-waiting_on_owner: Adopt the start method in LAUNCH.md for Isolinear and Scale, yes or no; renew the frontend login before 2026-12-30 08:58 and the worker login before 14:14 Eastern; name a project on another host for the trial
+next_step: Get the owner's answers on Scale's two open choices (shutdownAction none; how claude updates), send them to the Scale session, then the owner reviews and rebuilds; Isolinear's change is approved but not yet sent
+waiting_on_owner: renew the frontend login before 2026-12-30 08:58 and the worker login before 14:14 Eastern; name a project on another host for the trial
 ---
 
 ## Goal
@@ -84,6 +84,8 @@ Fallback on this host: SSH from Chief (option 2).
   `C:\work\lcars`. Until the owner decides, Chief treats them as one busy project.
 - 2026-12-28 Owner: Isolinear work goes to the Isolinear session only, not to
   `chief-worker`. Supersedes the interim rule above.
+- 2026-12-28 Owner: Isolinear and Scale adopt the start method in `LAUNCH.md`.
+  Scale's session prepares its change uncommitted; the owner reviews and rebuilds.
 
 ## Open questions
 
@@ -92,7 +94,6 @@ Fallback on this host: SSH from Chief (option 2).
   replaces `chief-dispatch` job records once the worker is gone.
 - "Dubious ownership" breaks plain `git` in Scale and Isolinear. One fix by
   the owner is needed before Chief dispatches git work there.
-- Does the owner adopt the standard start method in `LAUNCH.md`? Proposed, not decided.
 - Why did Isolinear's scripted start die at 17:39 UTC on 2026-12-28?
 - Does the owner accept about one browser login per container each month?
 - Is the trial project for `orch-plugin` one of these projects?

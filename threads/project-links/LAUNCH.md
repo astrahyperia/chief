@@ -95,6 +95,16 @@ privileges are needed for the projects below.
 **Why not `postStartCommand`:** only devcontainer tools run it, so `docker restart`,
 compose and plain `docker run` skip it, and nothing restarts what it started.
 
+**Added after Scale prepared its change (2026-12-28, reported by its session, not yet built):**
+
+- VS Code stops a devcontainer when its window closes, by default, and `unless-stopped`
+  does not bring it back. Remote Control then stays down unless devcontainer.json has
+  `"shutdownAction": "none"`. Whether Engage sets this was not checked.
+- Where a devcontainer feature installs `claude` through npm as root, `claude update` is
+  expected to fail for the normal user, quietly. Scale is such a case.
+- Keep `rc-serve` on LF line endings, and check any second devcontainer.json that shares
+  the Dockerfile: its build context must contain `rc-serve`.
+
 ## What the owner would change
 
 - **Engage:** nothing.
