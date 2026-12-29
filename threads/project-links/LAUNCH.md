@@ -112,6 +112,11 @@ the same day: Remote Control started by itself and Claude Code updated to 2.1.35
 - For a compose-based devcontainer, `runArgs` does not apply: put the name, hostname,
   `init` and `restart` on the compose service.
 
+- If only a devcontainer feature installs `claude`, a plain compose build has none. Isolinear's
+  Dockerfile therefore installs it as the normal user, which also lets it update.
+- When `CLAUDE_CONFIG_DIR` is newly set, copy the old `.claude.json` into that folder before
+  the rebuild, or the trust and first-run questions come back.
+
 ## What the owner would change
 
 - **Engage:** nothing.

@@ -3,11 +3,11 @@ id: project-links
 title: Connect Chief to software projects already running in containers
 kind: investigation        # idea | investigation | project | task
 privacy: cloud-ok          # cloud-ok only in this repository
-status: waiting-on-agent   # active | waiting-on-owner | waiting-on-agent | parked | done
+status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Read the Isolinear session's reply to the rc-serve job sent 2026-12-28 (diff, checks, rebuild steps), review it, and give the owner the rebuild steps
-waiting_on_owner: Commit Scale's .devcontainer change (built and checked, still uncommitted); name a project on another host for the trial
+next_step: After the owner rebuilds Isolinear, ask its session read-only to confirm hostname isolinear-dev, one self-started server and plain git; then have it update docs/DESIGN.md line 949 if the owner agrees
+waiting_on_owner: Review Isolinear's uncommitted change, copy .claude.json into the volume, and rebuild; Commit Scale's .devcontainer change (built and checked, still uncommitted); name a project on another host for the trial
 ---
 
 ## Goal
@@ -108,6 +108,8 @@ Fallback on this host: SSH from Chief (option 2).
   replaces `chief-dispatch` job records once the worker is gone.
 - "Dubious ownership" still breaks plain `git` in Isolinear until its rebuild;
   fixed in Scale.
+- Should Isolinear's gateway and go2rtc services also restart by themselves?
+  Left alone; after a PC restart they stay down while the dev container returns.
 - Why did Isolinear's scripted start die at 17:39 UTC on 2026-12-28?
 - Does the owner accept about one browser login per container each month?
 - Is the trial project for `orch-plugin` one of these projects?
