@@ -6,8 +6,8 @@ privacy: cloud-ok          # cloud-ok only in this repository
 status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 3                # 1 high to 3 low, set by the owner
 updated: 2026-12-29
-next_step: Get a read-only inventory from the first customer project's session of every step between the end of a design session and a deployed feature (who starts what, which checks, how merge, push, deploy and clean-up happen), then draft a one-page conveyor spec from it
-waiting_on_owner: Confirm Engage is the first customer (Chief's reading of "Isolinear or possibly Engage"), and allow a read-only inventory question to its session while it is busy
+next_step: Once the owner says Engage's running work has finished, send its standing session a read-only question listing every step between the end of a design session and a deployed feature, then draft a one-page conveyor spec from the reply and the decisions below
+waiting_on_owner: Say when the agent working on Engage has finished, so the read-only inventory question can be sent
 ---
 
 ## Goal
@@ -90,11 +90,32 @@ Wording by Chief from the owner's answers on 2026-12-29. Confirm it.
 - 2026-12-29 First customer is Engage or the factory itself, ahead of
   Isolinear, because that is where the owner's tokens and attention are
   now (owner; which of the two is not settled).
+- 2026-12-29 Engage is the freight and the factory is the machine: the
+  owner's Engage features ride the conveyor while factory features are
+  built by hand until the conveyor can carry them. Do not message Engage
+  while its current agent is working (owner; the freight and machine
+  split is Chief's proposal, not objected to).
+- 2026-12-29 Hand-off: on "ship it" the design agent writes the spec,
+  decisions and acceptance checks, and the owner approves the checks in
+  plain language before it is submitted (owner).
+- 2026-12-29 The conveyor interrupts the owner only for design questions
+  and for checks still failing after a fixed number of fix attempts; the
+  feature parks and other work continues (owner).
+- 2026-12-29 To start, a notification for everything: parked questions
+  and deployed features. A full monitoring and dashboard service, with
+  desktop and mobile companion apps, goes on the roadmap for later
+  (owner).
+- 2026-12-29 Tweaks after trying: a short note goes straight to build; a
+  design session only when the owner or an agent judges it is needed. No
+  hard rule (owner).
 
 ## Open questions
 
-- What exactly is the hand-off artefact at the end of a design session,
-  and who writes the acceptance checks in it?
+- The hand-off package's exact files and format; how many fix attempts
+  before a stuck check parks.
+- Monitoring has two audiences, scripts or agents watching runs and the
+  owner observing. What is the smallest version of each for slice one?
+- Where does the factory's own repository live?
 - Backlog capture and brief drafting upstream of design: second slice?
 - Credentials beyond one per container: per session, just in time.
 - When are `orchestration`, `orch-plugin` and `work-tracking` folded into
