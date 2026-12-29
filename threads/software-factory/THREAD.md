@@ -6,8 +6,8 @@ privacy: cloud-ok          # cloud-ok only in this repository
 status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 3                # 1 high to 3 low, set by the owner
 updated: 2026-12-29
-next_step: Once the owner says Engage's running work has finished, send its standing session a read-only question listing every step between the end of a design session and a deployed feature, then draft a one-page conveyor spec from the reply and the decisions below
-waiting_on_owner: Say when the agent working on Engage has finished, so the read-only inventory question can be sent
+next_step: Test in the Engage container whether a headless session on the subscription login accepts a typed skill command such as /plan-group as its prompt, once the owner allows it; record the result in CONVEYOR-SPEC.md
+waiting_on_owner: Read CONVEYOR-SPEC.md; decide how escalations are handled (answer by notification, provisional agent decisions, or longer design), and whether the headless test may run on Engage's next step (/plan-group for p1-g5)
 ---
 
 ## Goal
@@ -50,6 +50,12 @@ Wording by Chief from the owner's answers on 2026-12-29. Confirm it.
   and clean-up is pure friction. Upstream he is also slowed by choosing
   the next feature from a backlog on paper and in his head, and by
   writing the first brief.
+- Engage's routine today is in `ENGAGE-ROUTINE.md` (its session's reply,
+  2026-12-29). Short version: inside a session almost everything is
+  already automated, including merge and push; the owner's manual work is
+  typing one command per session and answering escalations, 7 in 4
+  groups. There is no deploy step yet.
+- Draft spec for slice one: `CONVEYOR-SPEC.md`. Not approved.
 - Chief's view of the hard parts: verification strong enough to merge
   without the owner reading code; safe undo so feedback can come after
   merge; environment set-up; the subscription's rate limit as the real
