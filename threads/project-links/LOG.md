@@ -27,3 +27,5 @@ One line per working session, newest last.
 - 2026-12-28 · Chief (frontend) · owner decided Isolinear work goes to the Isolinear session only; the question about adopting the LAUNCH.md start method was skipped and stays open
 - 2026-12-28 · Chief (frontend) · owner approved the LAUNCH.md start method for Isolinear and Scale; sent the Scale session a job to prepare the .devcontainer change uncommitted, no rebuild; reply not yet seen; nothing sent to Isolinear
 - 2026-12-28 · Chief (frontend) · Scale session replied: .devcontainer change prepared and uncommitted, not built; added its findings (shutdownAction, claude update permissions, build context) to LAUNCH.md; two choices put to the owner
+- 2026-12-28 · Chief (frontend) · owner chose shutdownAction none and the one-time ownership fix for Scale; sent both to the Scale session; reply not yet seen
+- 2026-12-28 · Chief (frontend) · Scale session confirmed both additions; its .devcontainer change is complete, uncommitted and not built; review and rebuild steps given to the owner

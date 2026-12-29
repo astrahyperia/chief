@@ -3,11 +3,11 @@ id: project-links
 title: Connect Chief to software projects already running in containers
 kind: investigation        # idea | investigation | project | task
 privacy: cloud-ok          # cloud-ok only in this repository
-status: active   # active | waiting-on-owner | waiting-on-agent | parked | done
+status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Get the owner's answers on Scale's two open choices (shutdownAction none; how claude updates), send them to the Scale session, then the owner reviews and rebuilds; Isolinear's change is approved but not yet sent
-waiting_on_owner: renew the frontend login before 2026-12-30 08:58 and the worker login before 14:14 Eastern; name a project on another host for the trial
+next_step: After the owner rebuilds Scale's dev container, message the Scale session read-only to confirm Remote Control started by itself (parent is tmux, one server, plain git works); if it did, send Isolinear its version of the change
+waiting_on_owner: Review Scale's uncommitted .devcontainer change and rebuild its container; renew the frontend login before 2026-12-30 08:58 and the worker login before 14:14 Eastern; name a project on another host for the trial
 ---
 
 ## Goal
@@ -86,6 +86,9 @@ Fallback on this host: SSH from Chief (option 2).
   `chief-worker`. Supersedes the interim rule above.
 - 2026-12-28 Owner: Isolinear and Scale adopt the start method in `LAUNCH.md`.
   Scale's session prepares its change uncommitted; the owner reviews and rebuilds.
+- 2026-12-28 Owner: Scale's container keeps running when VS Code closes
+  (`shutdownAction: none`), and `claude` updates are enabled by a one-time
+  ownership fix in `postCreateCommand`, not in `rc-serve`.
 
 ## Open questions
 
