@@ -3,11 +3,11 @@ id: project-links
 title: Connect Chief to software projects already running in containers
 kind: investigation        # idea | investigation | project | task
 privacy: cloud-ok          # cloud-ok only in this repository
-status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
+status: waiting-on-agent   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: After the owner rebuilds Scale's dev container, message the Scale session read-only to confirm Remote Control started by itself (parent is tmux, one server, plain git works); if it did, send Isolinear its version of the change
-waiting_on_owner: Review Scale's uncommitted .devcontainer change and rebuild its container; renew the frontend login before 2026-12-30 08:58 and the worker login before 14:14 Eastern; name a project on another host for the trial
+next_step: Read the Isolinear session's reply to the rc-serve job sent 2026-12-28 (diff, checks, rebuild steps), review it, and give the owner the rebuild steps
+waiting_on_owner: Commit Scale's .devcontainer change (built and checked, still uncommitted); name a project on another host for the trial
 ---
 
 ## Goal
@@ -89,14 +89,25 @@ Fallback on this host: SSH from Chief (option 2).
 - 2026-12-28 Owner: Scale's container keeps running when VS Code closes
   (`shutdownAction: none`), and `claude` updates are enabled by a one-time
   ownership fix in `postCreateCommand`, not in `rc-serve`.
+- 2026-12-28 Owner: Scale's container name and hostname become `scale-dev`, so
+  the environment is recognizable in the Claude app; Isolinear gets the same
+  treatment later. The session names stay `Scale` and `Isolinear`.
+- 2026-12-28 Finding: after the owner's first rebuild, Scale started Remote
+  Control by itself (one server, in tmux, restart loop running) and updated
+  Claude Code to 2.1.358. The `LAUNCH.md` method works in a real devcontainer.
+- 2026-12-28 Finding: a rebuild of Scale passed: hostname `scale-dev`, one
+  server started by itself, same session row kept, plain `git` works. This
+  covers a rebuild; stopping and starting the container was not tried separately.
+- 2026-12-28 Owner: Isolinear gets the same change, named `isolinear-dev`.
+- 2026-12-28 Frontend and worker logins renewed, to 2027-01-26 and 2027-01-25.
 
 ## Open questions
 
 - Which project on another host is the second trial?
 - Not yet tried: a job that builds or edits, a container restart, and what
   replaces `chief-dispatch` job records once the worker is gone.
-- "Dubious ownership" breaks plain `git` in Scale and Isolinear. One fix by
-  the owner is needed before Chief dispatches git work there.
+- "Dubious ownership" still breaks plain `git` in Isolinear until its rebuild;
+  fixed in Scale.
 - Why did Isolinear's scripted start die at 17:39 UTC on 2026-12-28?
 - Does the owner accept about one browser login per container each month?
 - Is the trial project for `orch-plugin` one of these projects?

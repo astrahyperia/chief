@@ -29,3 +29,6 @@ One line per working session, newest last.
 - 2026-12-28 · Chief (frontend) · Scale session replied: .devcontainer change prepared and uncommitted, not built; added its findings (shutdownAction, claude update permissions, build context) to LAUNCH.md; two choices put to the owner
 - 2026-12-28 · Chief (frontend) · owner chose shutdownAction none and the one-time ownership fix for Scale; sent both to the Scale session; reply not yet seen
 - 2026-12-28 · Chief (frontend) · Scale session confirmed both additions; its .devcontainer change is complete, uncommitted and not built; review and rebuild steps given to the owner
+- 2026-12-28 · Chief (frontend) · owner asked for container name and hostname scale-dev (Isolinear to follow later); sent to the Scale session; reply not yet seen
+- 2026-12-28 · Chief (frontend) · Scale session replied: scale-dev name and hostname added; the owner had already rebuilt, and the new start method works there (one server, started by itself, Claude Code now 2.1.358); a second rebuild is needed for the name
+- 2026-12-28 · Chief (frontend) · checked Scale after the second rebuild (scale-dev, one self-started server, plain git works); sent the Isolinear session the same job with the name isolinear-dev, uncommitted and no rebuild; reply not yet seen; confirmed by reading that the worker image build is unaffected

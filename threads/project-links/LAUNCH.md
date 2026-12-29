@@ -95,7 +95,8 @@ privileges are needed for the projects below.
 **Why not `postStartCommand`:** only devcontainer tools run it, so `docker restart`,
 compose and plain `docker run` skip it, and nothing restarts what it started.
 
-**Added after Scale prepared its change (2026-12-28, reported by its session, not yet built):**
+**Added after Scale prepared its change (2026-12-28, reported by its session). Rebuilt
+the same day: Remote Control started by itself and Claude Code updated to 2.1.358:**
 
 - VS Code stops a devcontainer when its window closes, by default, and `unless-stopped`
   does not bring it back. Remote Control then stays down unless devcontainer.json has
@@ -104,6 +105,12 @@ compose and plain `docker run` skip it, and nothing restarts what it started.
   expected to fail for the normal user, quietly. Scale is such a case.
 - Keep `rc-serve` on LF line endings, and check any second devcontainer.json that shares
   the Dockerfile: its build context must contain `rc-serve`.
+
+- For a readable environment name, set `--name` and `--hostname` to `<project>-dev`. A leftover container with the
+  same name blocks a rebuild.
+
+- For a compose-based devcontainer, `runArgs` does not apply: put the name, hostname,
+  `init` and `restart` on the compose service.
 
 ## What the owner would change
 
