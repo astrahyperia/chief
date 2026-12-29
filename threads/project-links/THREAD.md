@@ -5,9 +5,9 @@ kind: investigation        # idea | investigation | project | task
 privacy: cloud-ok          # cloud-ok only in this repository
 status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
-updated: 2026-12-28
-next_step: Record the Isolinear reply to the commit-and-push request of 2026-12-28; then: Run the trial brief and one small job on a project on another host, set up with the LAUNCH.md method, once the owner names it
-waiting_on_owner: Push Scale's weights-alongside from a VS Code terminal or the Windows checkout (no GitHub credentials for its session); try docker restart on isolinear-dev and scale-dev; say whether Isolinear's docs/DESIGN.md should be updated to match; name a project on another host for the trial
+updated: 2026-12-29
+next_step: Run the trial brief and one small job on a project on another host, set up with the LAUNCH.md method, once the owner names it
+waiting_on_owner: Push Isolinear's main (456f953 plus two earlier commits; its own rules say agents never push main); push Scale's weights-alongside from a VS Code terminal or the Windows checkout (no GitHub credentials for its session); try docker restart on isolinear-dev and scale-dev; say whether Isolinear's docs/DESIGN.md should be updated to match; name a project on another host for the trial
 ---
 
 ## Goal
@@ -104,6 +104,9 @@ Fallback on this host: SSH from Chief (option 2).
   `isolinear-dev`, one server started by itself, same session row kept, plain
   `git` works, gateway healthy, other uncommitted work intact. All three
   projects on this host now start Remote Control by themselves.
+- 2026-12-29 Finding: Isolinear's own rules forbid agents to push `main`
+  (`docs/plans/CONVENTIONS.md`, `docs/OPERATIONS.md`). Chief does not ask for it
+  again unless the owner changes that rule there.
 
 ## Open questions
 
