@@ -6,8 +6,8 @@ privacy: cloud-ok          # cloud-ok only in this repository
 status: waiting-on-owner   # active | waiting-on-owner | waiting-on-agent | parked | done
 priority: 2                # 1 high to 3 low, set by the owner
 updated: 2026-12-28
-next_step: Run the trial brief and one small job on a project on another host, set up with the LAUNCH.md method, once the owner names it
-waiting_on_owner: Commit the checked changes in Isolinear (six files) and Scale (.devcontainer); try docker restart on isolinear-dev and scale-dev; say whether Isolinear's docs/DESIGN.md should be updated to match; name a project on another host for the trial
+next_step: Record the Isolinear reply to the commit-and-push request of 2026-12-28; then: Run the trial brief and one small job on a project on another host, set up with the LAUNCH.md method, once the owner names it
+waiting_on_owner: Push Scale's weights-alongside from a VS Code terminal or the Windows checkout (no GitHub credentials for its session); try docker restart on isolinear-dev and scale-dev; say whether Isolinear's docs/DESIGN.md should be updated to match; name a project on another host for the trial
 ---
 
 ## Goal
@@ -112,5 +112,7 @@ Fallback on this host: SSH from Chief (option 2).
   replaces `chief-dispatch` job records once the worker is gone.
 - Should Isolinear's gateway and go2rtc services also restart by themselves?
   Left alone; after a PC restart they stay down while the dev container returns.
+- Scale's session cannot push: no GitHub credentials outside VS Code. Should project
+  sessions get their own, or does the owner push? Not decided.
 - Does the owner accept about one browser login per container each month?
 - Is the trial project for `orch-plugin` one of these projects?
